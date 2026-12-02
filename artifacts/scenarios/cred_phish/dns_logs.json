@@ -1,0 +1,38 @@
+{
+  "scenario": "cred_phish",
+  "entries": [
+    {
+      "id": "cp_d1",
+      "timestamp": "2025-09-12T11:00:01Z",
+      "query": "docs.python.org",
+      "type": "A",
+      "response": [
+        "151.101.1.223"
+      ],
+      "ttl": 3600,
+      "status": "NOERROR"
+    },
+    {
+      "id": "cp_d2",
+      "timestamp": "2025-09-12T11:01:00Z",
+      "query": "sso-login-portal.top",
+      "type": "A",
+      "response": [
+        "198.51.100.41"
+      ],
+      "ttl": 30,
+      "status": "NOERROR"
+    },
+    {
+      "id": "cp_d3",
+      "timestamp": "2025-09-12T11:01:05Z",
+      "query": "m1crosoft.com",
+      "type": "A",
+      "response": [
+        "203.0.113.71"
+      ],
+      "ttl": 45,
+      "status": "NOERROR"
+    }
+  ]
+}

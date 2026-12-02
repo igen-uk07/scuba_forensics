@@ -1,0 +1,17 @@
+flask>=2.3.0
+colorama>=0.4.6
+psutil>=5.9.0
+pyyaml>=6.0
+waitress>=2.1.0
+scapy>=2.5.0
+
+[dev]
+pytest>=7.0
+pytest-cov>=4.0
+
+[evtx]
+python-evtx>=0.7.4
+
+[viz]
+networkx>=3.0
+matplotlib>=3.7

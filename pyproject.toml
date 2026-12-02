@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scuba-forensics"
+version = "1.0.0"
+description = "SCUBA — Systematic Cyber-forensics Utility for Browser-Based Attacks"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+    "flask>=2.3.0",
+    "colorama>=0.4.6",
+    "psutil>=5.9.0",
+    "pyyaml>=6.0",
+    "waitress>=2.1.0",
+    "scapy>=2.5.0",
+]
+
+[project.optional-dependencies]
+evtx = ["python-evtx>=0.7.4"]
+viz = ["networkx>=3.0", "matplotlib>=3.7"]
+dev = ["pytest>=7.0", "pytest-cov>=4.0"]
+
+[project.scripts]
+scuba = "scuba.reporting.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["scuba*"]

@@ -1,0 +1,81 @@
+Metadata-Version: 2.4
+Name: scuba-forensics
+Version: 1.0.0
+Summary: SCUBA — Systematic Cyber-forensics Utility for Browser-Based Attacks
+License: MIT
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: flask>=2.3.0
+Requires-Dist: colorama>=0.4.6
+Requires-Dist: psutil>=5.9.0
+Requires-Dist: pyyaml>=6.0
+Requires-Dist: waitress>=2.1.0
+Requires-Dist: scapy>=2.5.0
+Provides-Extra: evtx
+Requires-Dist: python-evtx>=0.7.4; extra == "evtx"
+Provides-Extra: viz
+Requires-Dist: networkx>=3.0; extra == "viz"
+Requires-Dist: matplotlib>=3.7; extra == "viz"
+Provides-Extra: dev
+Requires-Dist: pytest>=7.0; extra == "dev"
+Requires-Dist: pytest-cov>=4.0; extra == "dev"
+
+# SCUBA Forensics
+
+**Systematic Cyber-forensics Utility for Browser-Based Attacks**
+
+SCUBA is a cross-platform Python DFIR platform for investigating multi-stage phishing and browser-based attacks. It correlates browser history, DNS logs, network traffic, and system logs using a unified batch and streaming engine, and serves an interactive web dashboard with a real-time SSE Live Feed.
+
+---
+
+## Quick Start
+
+### 1. Local Install & Tests
+```bash
+python3 -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+pytest -q
+```
+
+### 2. Web Dashboard (Replay Demo or Live Host)
+```bash
+# Linux / macOS
+./run_demo.sh
+
+# Windows
+run_demo.bat
+```
+Open `http://127.0.0.1:5000`, click **Live Feed**, and press **▶ Guided Demo (5x)**.
+
+### 3. Docker (Safe Replay Mode)
+```bash
+docker compose up --build
+```
+
+---
+
+## CLI Usage
+
+```bash
+# Analyze bundled demo artifacts (HTML + JSON report)
+python -m scuba analyze --mode demo --output ./scuba_report/
+
+# Stream real-time host events for 20 seconds
+python -m scuba live --seconds 20
+
+# Collect local artifacts (Linux / Windows / macOS)
+python -m scuba collect --output ./scuba_artifacts/
+
+# Validate against all scenarios (demo + unseen + benign negative control)
+python -m scuba validate --all
+```
+
+---
+
+## Documentation
+- [Methodology & Limitations](docs/METHODOLOGY.md)
+- [Live Feed Architecture & Troubleshooting](docs/LIVE_FEED.md)
+- [Artifact Collection Guide](docs/ARTIFACT_GUIDE.md)
+- [Deployment Guide](docs/DEPLOYMENT.md)
+- [2-Minute Demo Script](docs/DEMO_SCRIPT.md)

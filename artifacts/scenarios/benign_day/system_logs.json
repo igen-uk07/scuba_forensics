@@ -1,0 +1,12 @@
+{
+  "scenario": "benign_day",
+  "entries": [
+    {
+      "id": "bd_s1",
+      "timestamp": "2025-09-13T09:00:00Z",
+      "event_type": "PROCESS_START",
+      "process": "firefox",
+      "details": "Normal browser start"
+    }
+  ]
+}

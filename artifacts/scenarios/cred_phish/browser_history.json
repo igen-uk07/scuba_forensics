@@ -1,0 +1,36 @@
+{
+  "scenario": "cred_phish",
+  "entries": [
+    {
+      "id": "cp_b1",
+      "timestamp": "2025-09-12T11:00:05Z",
+      "url": "https://docs.python.org/3/",
+      "title": "Python Docs",
+      "transition": "typed"
+    },
+    {
+      "id": "cp_b2",
+      "timestamp": "2025-09-12T11:01:02Z",
+      "url": "http://sso-login-portal.top/auth",
+      "title": "SSO Portal",
+      "transition": "link",
+      "referrer": "https://mail.corp.example/"
+    },
+    {
+      "id": "cp_b3",
+      "timestamp": "2025-09-12T11:01:06Z",
+      "url": "https://m1crosoft.com/oauth2/authorize",
+      "title": "Sign in to your account",
+      "transition": "client_redirect",
+      "referrer": "http://sso-login-portal.top/auth"
+    },
+    {
+      "id": "cp_b4",
+      "timestamp": "2025-09-12T11:01:35Z",
+      "url": "https://m1crosoft.com/oauth2/submit",
+      "title": "Verify Account",
+      "transition": "form_submit",
+      "referrer": "https://m1crosoft.com/oauth2/authorize"
+    }
+  ]
+}

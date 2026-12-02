@@ -1,0 +1,2 @@
+[console_scripts]
+scuba = scuba.reporting.cli:main

@@ -1,0 +1,53 @@
+{
+  "scenario": "benign_day",
+  "entries": [
+    {
+      "id": "bd_n0",
+      "timestamp": "2025-09-13T09:00:01Z",
+      "protocol": "HTTPS",
+      "src_ip": "10.0.5.20",
+      "dst_host": "archlinux.org",
+      "dst_ip": "95.217.163.246",
+      "dst_port": 443,
+      "bytes_sent": 1800,
+      "bytes_recv": 42000,
+      "action": "ALLOW"
+    },
+    {
+      "id": "bd_n1",
+      "timestamp": "2025-09-13T09:00:46Z",
+      "protocol": "HTTPS",
+      "src_ip": "10.0.5.20",
+      "dst_host": "docs.python.org",
+      "dst_ip": "151.101.1.223",
+      "dst_port": 443,
+      "bytes_sent": 1800,
+      "bytes_recv": 42000,
+      "action": "ALLOW"
+    },
+    {
+      "id": "bd_n2",
+      "timestamp": "2025-09-13T09:01:31Z",
+      "protocol": "HTTPS",
+      "src_ip": "10.0.5.20",
+      "dst_host": "github.com",
+      "dst_ip": "140.82.113.4",
+      "dst_port": 443,
+      "bytes_sent": 1800,
+      "bytes_recv": 42000,
+      "action": "ALLOW"
+    },
+    {
+      "id": "bd_n3",
+      "timestamp": "2025-09-13T09:02:16Z",
+      "protocol": "HTTPS",
+      "src_ip": "10.0.5.20",
+      "dst_host": "wikipedia.org",
+      "dst_ip": "198.35.26.96",
+      "dst_port": 443,
+      "bytes_sent": 1800,
+      "bytes_recv": 42000,
+      "action": "ALLOW"
+    }
+  ]
+}

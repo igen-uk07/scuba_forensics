@@ -1,0 +1,43 @@
+# SCUBA Forensics — Default Configuration
+window_secs: 60
+exfil_threshold: 100000
+min_sources: 2
+timeline_gap_secs: 300
+max_upload_mb: 25
+
+protected_domains:
+  - bankofamerica.com
+  - paypal.com
+  - google.com
+  - microsoft.com
+  - amazon.com
+  - apple.com
+  - facebook.com
+  - netflix.com
+  - wellsfargo.com
+  - chase.com
+
+bad_tlds:
+  - .xyz
+  - .tk
+  - .ml
+  - .ga
+  - .cf
+  - .gq
+  - .top
+  - .pw
+  - .cc
+  - .biz
+  - .info
+  - .link
+
+suspicious_ports:
+  - 4444
+  - 6666
+  - 1337
+  - 9999
+  - 9050
+
+replay:
+  speed: 5
+  interval_ms: 400

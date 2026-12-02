@@ -1,0 +1,927 @@
+{
+  "meta": {
+    "host": "MONKE",
+    "analyst": "Mayank",
+    "date": "2026-11-21",
+    "case_number": "SCB-20261121"
+  },
+  "stats": {
+    "total_events": 35,
+    "sources": 4,
+    "num_clusters": 7,
+    "num_flags": 10
+  },
+  "generated_at": "2026-11-21T04:51:26.262936+00:00",
+  "version": "1.0.0",
+  "timeline": [
+    {
+      "event_id": "74db8b16-5e96-401b-9bce-2bfcf35df13b",
+      "source": "system_logs",
+      "event_type": "PROCESS_START",
+      "description": "Browser process launched",
+      "domain": "",
+      "ip": "",
+      "url": "",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:12:00+00:00"
+    },
+    {
+      "event_id": "e3de3622-63a5-4778-8e4f-500a99b852b5",
+      "source": "dns_logs",
+      "event_type": "DNS_QUERY",
+      "description": "DNS A query: mail.company.com \u2192 203.0.113.50 (TTL=300, NOERROR)",
+      "domain": "mail.company.com",
+      "ip": "203.0.113.50",
+      "url": "",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:12:01+00:00"
+    },
+    {
+      "event_id": "6c096267-ee98-43f1-84ea-28a3b2d145e8",
+      "source": "network_logs",
+      "event_type": "HTTP_REQUEST",
+      "description": "HTTPS 192.168.1.105 \u2192 203.0.113.50:443 (ALLOW) B\u21911842 B\u219328450",
+      "domain": "mail.company.com",
+      "ip": "203.0.113.50",
+      "url": "https://mail.company.com",
+      "bytes_sent": 1842,
+      "bytes_recv": 28450,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:12:02+00:00"
+    },
+    {
+      "event_id": "4b613407-c32e-4a6f-8b32-0679bbccbcb4",
+      "source": "browser_history",
+      "event_type": "URL_VISIT",
+      "description": "Company Webmail - Inbox",
+      "domain": "mail.company.com",
+      "ip": "",
+      "url": "https://mail.company.com/inbox",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:12:03+00:00"
+    },
+    {
+      "event_id": "9761438c-0afb-4371-add7-4e1aba650ea1",
+      "source": "browser_history",
+      "event_type": "URL_VISIT",
+      "description": "RE: Urgent: Your account requires verification - Company Webmail",
+      "domain": "mail.company.com",
+      "ip": "",
+      "url": "https://mail.company.com/message/TXNnMzk4NzIx",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:14:47+00:00"
+    },
+    {
+      "event_id": "57c0ceb4-a972-456c-bfd7-87f1436bcdbf",
+      "source": "system_logs",
+      "event_type": "DNS_CLIENT",
+      "description": "DNS query for secure-bankofamerica-verify.com initiated by chrome.exe",
+      "domain": "",
+      "ip": "",
+      "url": "",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:15:19+00:00"
+    },
+    {
+      "event_id": "c01913f0-9aed-4184-a8e3-1392c9040a36",
+      "source": "dns_logs",
+      "event_type": "DNS_QUERY",
+      "description": "DNS A query: secure-bankofamerica-verify.com \u2192 185.220.101.47 (TTL=60, NOERROR)",
+      "domain": "secure-bankofamerica-verify.com",
+      "ip": "185.220.101.47",
+      "url": "",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:15:20+00:00"
+    },
+    {
+      "event_id": "fb930510-648b-4dcc-874c-22edb78612a8",
+      "source": "dns_logs",
+      "event_type": "DNS_QUERY",
+      "description": "DNS MX query: secure-bankofamerica-verify.com \u2192 [] (TTL=0, NXDOMAIN)",
+      "domain": "secure-bankofamerica-verify.com",
+      "ip": "[]",
+      "url": "",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:15:21+00:00"
+    },
+    {
+      "event_id": "acff9bcd-805b-4fba-8d7d-c3308314cb09",
+      "source": "network_logs",
+      "event_type": "HTTP_REQUEST",
+      "description": "HTTP 192.168.1.105 \u2192 185.220.101.47:80 (ALLOW) B\u2191512 B\u21931024",
+      "domain": "secure-bankofamerica-verify.com",
+      "ip": "185.220.101.47",
+      "url": "http://secure-bankofamerica-verify.com",
+      "bytes_sent": 512,
+      "bytes_recv": 1024,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:15:21+00:00"
+    },
+    {
+      "event_id": "36652e18-1186-4247-9d91-4e7943097fbb",
+      "source": "browser_history",
+      "event_type": "URL_VISIT",
+      "description": "Redirecting...",
+      "domain": "secure-bankofamerica-verify.com",
+      "ip": "",
+      "url": "http://secure-bankofamerica-verify.com/click?id=TXNnMzk4NzIx&usr=jdoe@company.com",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:15:22+00:00"
+    },
+    {
+      "event_id": "24df1f2e-3f08-4c18-ab5d-f74f1684691c",
+      "source": "network_logs",
+      "event_type": "HTTP_REQUEST",
+      "description": "HTTP 192.168.1.105 \u2192 185.220.101.47:80 (ALLOW) B\u2191634 B\u2193890",
+      "domain": "secure-bankofamerica-verify.com",
+      "ip": "185.220.101.47",
+      "url": "http://secure-bankofamerica-verify.com",
+      "bytes_sent": 634,
+      "bytes_recv": 890,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:15:23+00:00"
+    },
+    {
+      "event_id": "e0920e4d-325f-4b7d-93e6-4bcf20974827",
+      "source": "browser_history",
+      "event_type": "URL_VISIT",
+      "description": "Please wait...",
+      "domain": "secure-bankofamerica-verify.com",
+      "ip": "",
+      "url": "http://secure-bankofamerica-verify.com/redirect?token=eyJhbGciOiJIUzI1NiJ9",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:15:24+00:00"
+    },
+    {
+      "event_id": "b943e7c0-b536-460e-85cb-0eaa4cd01654",
+      "source": "dns_logs",
+      "event_type": "DNS_QUERY",
+      "description": "DNS A query: b0famerica-secure-login.ru \u2192 91.108.4.200 (TTL=30, NOERROR)",
+      "domain": "b0famerica-secure-login.ru",
+      "ip": "91.108.4.200",
+      "url": "",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:15:25+00:00"
+    },
+    {
+      "event_id": "010692d9-e13b-40a7-ac07-775ec0c77104",
+      "source": "network_logs",
+      "event_type": "HTTP_REQUEST",
+      "description": "HTTPS 192.168.1.105 \u2192 91.108.4.200:443 (ALLOW) B\u21912100 B\u219389320",
+      "domain": "b0famerica-secure-login.ru",
+      "ip": "91.108.4.200",
+      "url": "https://b0famerica-secure-login.ru",
+      "bytes_sent": 2100,
+      "bytes_recv": 89320,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:15:26+00:00"
+    },
+    {
+      "event_id": "1c7263f4-4300-4a8e-8764-662e583c6499",
+      "source": "browser_history",
+      "event_type": "URL_VISIT",
+      "description": "Bank of America | Online Banking | Sign In",
+      "domain": "b0famerica-secure-login.ru",
+      "ip": "",
+      "url": "https://b0famerica-secure-login.ru/en/signin",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:15:27+00:00"
+    },
+    {
+      "event_id": "6f114d60-1884-463e-8b92-ea0f82a4f063",
+      "source": "browser_history",
+      "event_type": "URL_VISIT",
+      "description": "Bank of America | Online Banking | Security Check",
+      "domain": "b0famerica-secure-login.ru",
+      "ip": "",
+      "url": "https://b0famerica-secure-login.ru/en/signin/challenge",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:17:11+00:00"
+    },
+    {
+      "event_id": "a832efda-13dd-42e8-a0d0-b8cefe2f1849",
+      "source": "network_logs",
+      "event_type": "HTTP_REQUEST",
+      "description": "HTTPS 192.168.1.105 \u2192 91.108.4.200:443 (ALLOW) B\u21914890 B\u21933210",
+      "domain": "b0famerica-secure-login.ru",
+      "ip": "91.108.4.200",
+      "url": "https://b0famerica-secure-login.ru",
+      "bytes_sent": 4890,
+      "bytes_recv": 3210,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:17:12+00:00"
+    },
+    {
+      "event_id": "cd40251c-69f5-4a48-bc17-172ce839919d",
+      "source": "dns_logs",
+      "event_type": "DNS_QUERY",
+      "description": "DNS A query: b0famerica-secure-login.ru \u2192 91.108.4.200 (TTL=30, NOERROR)",
+      "domain": "b0famerica-secure-login.ru",
+      "ip": "91.108.4.200",
+      "url": "",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:17:43+00:00"
+    },
+    {
+      "event_id": "da02d33a-b145-432c-bf3f-2ebbadfee016",
+      "source": "browser_history",
+      "event_type": "URL_VISIT",
+      "description": "",
+      "domain": "b0famerica-secure-login.ru",
+      "ip": "",
+      "url": "https://b0famerica-secure-login.ru/assets/security_update.exe",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:17:45+00:00"
+    },
+    {
+      "event_id": "271f418e-51fd-48d3-b292-3c4b056e6481",
+      "source": "network_logs",
+      "event_type": "HTTP_REQUEST",
+      "description": "HTTPS 192.168.1.105 \u2192 91.108.4.200:443 (ALLOW) B\u2191890 B\u21932456780",
+      "domain": "b0famerica-secure-login.ru",
+      "ip": "91.108.4.200",
+      "url": "https://b0famerica-secure-login.ru",
+      "bytes_sent": 890,
+      "bytes_recv": 2456780,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:17:46+00:00"
+    },
+    {
+      "event_id": "eeb87094-2cbd-4c1c-ba87-1afca401b576",
+      "source": "system_logs",
+      "event_type": "FILE_CREATE",
+      "description": "Executable file written to Downloads folder",
+      "domain": "",
+      "ip": "",
+      "url": "",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:17:48+00:00"
+    },
+    {
+      "event_id": "43906164-43e7-4b95-80f4-420fcee4316f",
+      "source": "system_logs",
+      "event_type": "PROCESS_START",
+      "description": "SmartScreen warning displayed \u2014 user bypassed (RunAnyway)",
+      "domain": "",
+      "ip": "",
+      "url": "",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:17:55+00:00"
+    },
+    {
+      "event_id": "eb99dd27-0c9b-4b2f-83db-80979d00b779",
+      "source": "dns_logs",
+      "event_type": "DNS_QUERY",
+      "description": "DNS A query: www.bankofamerica.com \u2192 171.161.248.100 (TTL=600, NOERROR)",
+      "domain": "www.bankofamerica.com",
+      "ip": "171.161.248.100",
+      "url": "",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:18:01+00:00"
+    },
+    {
+      "event_id": "4dc65e26-7cd3-465b-8765-66d70dc8d0ec",
+      "source": "browser_history",
+      "event_type": "URL_VISIT",
+      "description": "Bank of America - Online Banking Sign In",
+      "domain": "www.bankofamerica.com",
+      "ip": "",
+      "url": "https://www.bankofamerica.com/online-banking/sign-in/",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:18:03+00:00"
+    },
+    {
+      "event_id": "05449c95-cce6-4569-91d0-bd851a41e9dc",
+      "source": "network_logs",
+      "event_type": "HTTP_REQUEST",
+      "description": "HTTPS 192.168.1.105 \u2192 171.161.248.100:443 (ALLOW) B\u21911100 B\u219341200",
+      "domain": "www.bankofamerica.com",
+      "ip": "171.161.248.100",
+      "url": "https://www.bankofamerica.com",
+      "bytes_sent": 1100,
+      "bytes_recv": 41200,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:18:04+00:00"
+    },
+    {
+      "event_id": "46552166-20de-4237-ab6d-3778a07b2e41",
+      "source": "system_logs",
+      "event_type": "PROCESS_START",
+      "description": "Suspicious executable launched from Downloads",
+      "domain": "",
+      "ip": "",
+      "url": "",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:18:47+00:00"
+    },
+    {
+      "event_id": "b1e122d9-e816-405e-89cf-27deac10a3ec",
+      "source": "system_logs",
+      "event_type": "PROCESS_START",
+      "description": "Base64-encoded PowerShell launched by suspicious process",
+      "domain": "",
+      "ip": "",
+      "url": "",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:18:52+00:00"
+    },
+    {
+      "event_id": "52ab48d1-99d7-4e3c-80f3-cb16a96da29e",
+      "source": "system_logs",
+      "event_type": "PROCESS_START",
+      "description": "Encoded PowerShell execution \u2014 possible reverse shell or data collection",
+      "domain": "",
+      "ip": "",
+      "url": "",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:18:55+00:00"
+    },
+    {
+      "event_id": "99bc5baa-4808-4021-ac2c-ee684b25aeec",
+      "source": "system_logs",
+      "event_type": "NETWORK_CONNECT",
+      "description": "PowerShell initiated connection to C2 host",
+      "domain": "91.108.4.201",
+      "ip": "91.108.4.201",
+      "url": "",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:19:04+00:00"
+    },
+    {
+      "event_id": "ed9fed16-4b54-4199-9903-1bff0c1203b5",
+      "source": "dns_logs",
+      "event_type": "DNS_QUERY",
+      "description": "DNS A query: c2-exfil.darkproxy.net \u2192 91.108.4.201 (TTL=10, NOERROR)",
+      "domain": "c2-exfil.darkproxy.net",
+      "ip": "91.108.4.201",
+      "url": "",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:19:05+00:00"
+    },
+    {
+      "event_id": "bcc3b449-3331-4dd7-93e3-b056d263a335",
+      "source": "network_logs",
+      "event_type": "HTTP_REQUEST",
+      "description": "HTTPS 192.168.1.105 \u2192 91.108.4.201:443 (ALLOW) B\u2191184320 B\u21931024",
+      "domain": "c2-exfil.darkproxy.net",
+      "ip": "91.108.4.201",
+      "url": "https://c2-exfil.darkproxy.net",
+      "bytes_sent": 184320,
+      "bytes_recv": 1024,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:19:06+00:00"
+    },
+    {
+      "event_id": "7c1c9b76-12a4-4030-b1ca-4486fa56b521",
+      "source": "dns_logs",
+      "event_type": "DNS_QUERY",
+      "description": "DNS A query: c2-exfil.darkproxy.net \u2192 91.108.4.201 (TTL=10, NOERROR)",
+      "domain": "c2-exfil.darkproxy.net",
+      "ip": "91.108.4.201",
+      "url": "",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:19:08+00:00"
+    },
+    {
+      "event_id": "99e2baf7-cc74-4f78-8a36-cacf1171fc1b",
+      "source": "network_logs",
+      "event_type": "HTTP_REQUEST",
+      "description": "HTTPS 192.168.1.105 \u2192 91.108.4.201:443 (ALLOW) B\u219195100 B\u2193512",
+      "domain": "c2-exfil.darkproxy.net",
+      "ip": "91.108.4.201",
+      "url": "https://c2-exfil.darkproxy.net",
+      "bytes_sent": 95100,
+      "bytes_recv": 512,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:19:10+00:00"
+    },
+    {
+      "event_id": "edb34706-181f-4ef9-96f1-00578c95a2da",
+      "source": "system_logs",
+      "event_type": "REGISTRY_SET",
+      "description": "Persistence mechanism \u2014 malware added to autorun registry key",
+      "domain": "",
+      "ip": "",
+      "url": "",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:19:15+00:00"
+    },
+    {
+      "event_id": "feca34b9-a5c0-4b83-9bc9-3688881069bd",
+      "source": "system_logs",
+      "event_type": "FILE_CREATE",
+      "description": "Malware copy written to AppData\\Roaming for persistence",
+      "domain": "",
+      "ip": "",
+      "url": "",
+      "bytes_sent": 0,
+      "bytes_recv": 0,
+      "confidence": 0.5,
+      "timestamp_utc": "2024-03-15T09:19:20+00:00"
+    }
+  ],
+  "clusters": [
+    {
+      "cluster_id": "1035ba28-06a3-493d-a6b9-b9e517f18da8",
+      "confidence": 0.8691666666666666,
+      "events": [
+        {
+          "event_id": "b943e7c0-b536-460e-85cb-0eaa4cd01654",
+          "source": "dns_logs",
+          "event_type": "DNS_QUERY",
+          "description": "DNS A query: b0famerica-secure-login.ru \u2192 91.108.4.200 (TTL=30, NOERROR)",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "91.108.4.200",
+          "url": "",
+          "bytes_sent": 0,
+          "bytes_recv": 0,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:15:25+00:00"
+        },
+        {
+          "event_id": "010692d9-e13b-40a7-ac07-775ec0c77104",
+          "source": "network_logs",
+          "event_type": "HTTP_REQUEST",
+          "description": "HTTPS 192.168.1.105 \u2192 91.108.4.200:443 (ALLOW) B\u21912100 B\u219389320",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "91.108.4.200",
+          "url": "https://b0famerica-secure-login.ru",
+          "bytes_sent": 2100,
+          "bytes_recv": 89320,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:15:26+00:00"
+        },
+        {
+          "event_id": "1c7263f4-4300-4a8e-8764-662e583c6499",
+          "source": "browser_history",
+          "event_type": "URL_VISIT",
+          "description": "Bank of America | Online Banking | Sign In",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "",
+          "url": "https://b0famerica-secure-login.ru/en/signin",
+          "bytes_sent": 0,
+          "bytes_recv": 0,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:15:27+00:00"
+        }
+      ],
+      "event_count": 3
+    },
+    {
+      "cluster_id": "69ff4a84-fd32-419f-a918-cb8dae1d7aa0",
+      "confidence": 0.8229166666666666,
+      "events": [
+        {
+          "event_id": "6f114d60-1884-463e-8b92-ea0f82a4f063",
+          "source": "browser_history",
+          "event_type": "URL_VISIT",
+          "description": "Bank of America | Online Banking | Security Check",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "",
+          "url": "https://b0famerica-secure-login.ru/en/signin/challenge",
+          "bytes_sent": 0,
+          "bytes_recv": 0,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:17:11+00:00"
+        },
+        {
+          "event_id": "a832efda-13dd-42e8-a0d0-b8cefe2f1849",
+          "source": "network_logs",
+          "event_type": "HTTP_REQUEST",
+          "description": "HTTPS 192.168.1.105 \u2192 91.108.4.200:443 (ALLOW) B\u21914890 B\u21933210",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "91.108.4.200",
+          "url": "https://b0famerica-secure-login.ru",
+          "bytes_sent": 4890,
+          "bytes_recv": 3210,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:17:12+00:00"
+        },
+        {
+          "event_id": "cd40251c-69f5-4a48-bc17-172ce839919d",
+          "source": "dns_logs",
+          "event_type": "DNS_QUERY",
+          "description": "DNS A query: b0famerica-secure-login.ru \u2192 91.108.4.200 (TTL=30, NOERROR)",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "91.108.4.200",
+          "url": "",
+          "bytes_sent": 0,
+          "bytes_recv": 0,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:17:43+00:00"
+        },
+        {
+          "event_id": "da02d33a-b145-432c-bf3f-2ebbadfee016",
+          "source": "browser_history",
+          "event_type": "URL_VISIT",
+          "description": "",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "",
+          "url": "https://b0famerica-secure-login.ru/assets/security_update.exe",
+          "bytes_sent": 0,
+          "bytes_recv": 0,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:17:45+00:00"
+        },
+        {
+          "event_id": "271f418e-51fd-48d3-b292-3c4b056e6481",
+          "source": "network_logs",
+          "event_type": "HTTP_REQUEST",
+          "description": "HTTPS 192.168.1.105 \u2192 91.108.4.200:443 (ALLOW) B\u2191890 B\u21932456780",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "91.108.4.200",
+          "url": "https://b0famerica-secure-login.ru",
+          "bytes_sent": 890,
+          "bytes_recv": 2456780,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:17:46+00:00"
+        }
+      ],
+      "event_count": 5
+    },
+    {
+      "cluster_id": "8dda66ab-0ac5-4062-a848-3a9409e1793e",
+      "confidence": 0.7883333333333334,
+      "events": [
+        {
+          "event_id": "c01913f0-9aed-4184-a8e3-1392c9040a36",
+          "source": "dns_logs",
+          "event_type": "DNS_QUERY",
+          "description": "DNS A query: secure-bankofamerica-verify.com \u2192 185.220.101.47 (TTL=60, NOERROR)",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": "185.220.101.47",
+          "url": "",
+          "bytes_sent": 0,
+          "bytes_recv": 0,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:15:20+00:00"
+        },
+        {
+          "event_id": "fb930510-648b-4dcc-874c-22edb78612a8",
+          "source": "dns_logs",
+          "event_type": "DNS_QUERY",
+          "description": "DNS MX query: secure-bankofamerica-verify.com \u2192 [] (TTL=0, NXDOMAIN)",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": "[]",
+          "url": "",
+          "bytes_sent": 0,
+          "bytes_recv": 0,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:15:21+00:00"
+        },
+        {
+          "event_id": "acff9bcd-805b-4fba-8d7d-c3308314cb09",
+          "source": "network_logs",
+          "event_type": "HTTP_REQUEST",
+          "description": "HTTP 192.168.1.105 \u2192 185.220.101.47:80 (ALLOW) B\u2191512 B\u21931024",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": "185.220.101.47",
+          "url": "http://secure-bankofamerica-verify.com",
+          "bytes_sent": 512,
+          "bytes_recv": 1024,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:15:21+00:00"
+        },
+        {
+          "event_id": "36652e18-1186-4247-9d91-4e7943097fbb",
+          "source": "browser_history",
+          "event_type": "URL_VISIT",
+          "description": "Redirecting...",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": "",
+          "url": "http://secure-bankofamerica-verify.com/click?id=TXNnMzk4NzIx&usr=jdoe@company.com",
+          "bytes_sent": 0,
+          "bytes_recv": 0,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:15:22+00:00"
+        },
+        {
+          "event_id": "24df1f2e-3f08-4c18-ab5d-f74f1684691c",
+          "source": "network_logs",
+          "event_type": "HTTP_REQUEST",
+          "description": "HTTP 192.168.1.105 \u2192 185.220.101.47:80 (ALLOW) B\u2191634 B\u2193890",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": "185.220.101.47",
+          "url": "http://secure-bankofamerica-verify.com",
+          "bytes_sent": 634,
+          "bytes_recv": 890,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:15:23+00:00"
+        },
+        {
+          "event_id": "e0920e4d-325f-4b7d-93e6-4bcf20974827",
+          "source": "browser_history",
+          "event_type": "URL_VISIT",
+          "description": "Please wait...",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": "",
+          "url": "http://secure-bankofamerica-verify.com/redirect?token=eyJhbGciOiJIUzI1NiJ9",
+          "bytes_sent": 0,
+          "bytes_recv": 0,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:15:24+00:00"
+        }
+      ],
+      "event_count": 6
+    },
+    {
+      "cluster_id": "c6899c64-7858-4b45-b6fa-7cfb5fffb95d",
+      "confidence": 0.7575000000000001,
+      "events": [
+        {
+          "event_id": "99bc5baa-4808-4021-ac2c-ee684b25aeec",
+          "source": "system_logs",
+          "event_type": "NETWORK_CONNECT",
+          "description": "PowerShell initiated connection to C2 host",
+          "domain": "91.108.4.201",
+          "ip": "91.108.4.201",
+          "url": "",
+          "bytes_sent": 0,
+          "bytes_recv": 0,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:19:04+00:00"
+        },
+        {
+          "event_id": "ed9fed16-4b54-4199-9903-1bff0c1203b5",
+          "source": "dns_logs",
+          "event_type": "DNS_QUERY",
+          "description": "DNS A query: c2-exfil.darkproxy.net \u2192 91.108.4.201 (TTL=10, NOERROR)",
+          "domain": "c2-exfil.darkproxy.net",
+          "ip": "91.108.4.201",
+          "url": "",
+          "bytes_sent": 0,
+          "bytes_recv": 0,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:19:05+00:00"
+        },
+        {
+          "event_id": "bcc3b449-3331-4dd7-93e3-b056d263a335",
+          "source": "network_logs",
+          "event_type": "HTTP_REQUEST",
+          "description": "HTTPS 192.168.1.105 \u2192 91.108.4.201:443 (ALLOW) B\u2191184320 B\u21931024",
+          "domain": "c2-exfil.darkproxy.net",
+          "ip": "91.108.4.201",
+          "url": "https://c2-exfil.darkproxy.net",
+          "bytes_sent": 184320,
+          "bytes_recv": 1024,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:19:06+00:00"
+        },
+        {
+          "event_id": "7c1c9b76-12a4-4030-b1ca-4486fa56b521",
+          "source": "dns_logs",
+          "event_type": "DNS_QUERY",
+          "description": "DNS A query: c2-exfil.darkproxy.net \u2192 91.108.4.201 (TTL=10, NOERROR)",
+          "domain": "c2-exfil.darkproxy.net",
+          "ip": "91.108.4.201",
+          "url": "",
+          "bytes_sent": 0,
+          "bytes_recv": 0,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:19:08+00:00"
+        },
+        {
+          "event_id": "99e2baf7-cc74-4f78-8a36-cacf1171fc1b",
+          "source": "network_logs",
+          "event_type": "HTTP_REQUEST",
+          "description": "HTTPS 192.168.1.105 \u2192 91.108.4.201:443 (ALLOW) B\u219195100 B\u2193512",
+          "domain": "c2-exfil.darkproxy.net",
+          "ip": "91.108.4.201",
+          "url": "https://c2-exfil.darkproxy.net",
+          "bytes_sent": 95100,
+          "bytes_recv": 512,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:19:10+00:00"
+        }
+      ],
+      "event_count": 5
+    },
+    {
+      "cluster_id": "0e9d334f-b6bf-4f6e-9880-36e590749c94",
+      "confidence": 0.7191666666666666,
+      "events": [
+        {
+          "event_id": "e3de3622-63a5-4778-8e4f-500a99b852b5",
+          "source": "dns_logs",
+          "event_type": "DNS_QUERY",
+          "description": "DNS A query: mail.company.com \u2192 203.0.113.50 (TTL=300, NOERROR)",
+          "domain": "mail.company.com",
+          "ip": "203.0.113.50",
+          "url": "",
+          "bytes_sent": 0,
+          "bytes_recv": 0,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:12:01+00:00"
+        },
+        {
+          "event_id": "6c096267-ee98-43f1-84ea-28a3b2d145e8",
+          "source": "network_logs",
+          "event_type": "HTTP_REQUEST",
+          "description": "HTTPS 192.168.1.105 \u2192 203.0.113.50:443 (ALLOW) B\u21911842 B\u219328450",
+          "domain": "mail.company.com",
+          "ip": "203.0.113.50",
+          "url": "https://mail.company.com",
+          "bytes_sent": 1842,
+          "bytes_recv": 28450,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:12:02+00:00"
+        },
+        {
+          "event_id": "4b613407-c32e-4a6f-8b32-0679bbccbcb4",
+          "source": "browser_history",
+          "event_type": "URL_VISIT",
+          "description": "Company Webmail - Inbox",
+          "domain": "mail.company.com",
+          "ip": "",
+          "url": "https://mail.company.com/inbox",
+          "bytes_sent": 0,
+          "bytes_recv": 0,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:12:03+00:00"
+        }
+      ],
+      "event_count": 3
+    },
+    {
+      "cluster_id": "a68bd0a1-d52a-480d-aed8-928a583cb502",
+      "confidence": 0.71625,
+      "events": [
+        {
+          "event_id": "eb99dd27-0c9b-4b2f-83db-80979d00b779",
+          "source": "dns_logs",
+          "event_type": "DNS_QUERY",
+          "description": "DNS A query: www.bankofamerica.com \u2192 171.161.248.100 (TTL=600, NOERROR)",
+          "domain": "www.bankofamerica.com",
+          "ip": "171.161.248.100",
+          "url": "",
+          "bytes_sent": 0,
+          "bytes_recv": 0,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:18:01+00:00"
+        },
+        {
+          "event_id": "4dc65e26-7cd3-465b-8765-66d70dc8d0ec",
+          "source": "browser_history",
+          "event_type": "URL_VISIT",
+          "description": "Bank of America - Online Banking Sign In",
+          "domain": "www.bankofamerica.com",
+          "ip": "",
+          "url": "https://www.bankofamerica.com/online-banking/sign-in/",
+          "bytes_sent": 0,
+          "bytes_recv": 0,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:18:03+00:00"
+        },
+        {
+          "event_id": "05449c95-cce6-4569-91d0-bd851a41e9dc",
+          "source": "network_logs",
+          "event_type": "HTTP_REQUEST",
+          "description": "HTTPS 192.168.1.105 \u2192 171.161.248.100:443 (ALLOW) B\u21911100 B\u219341200",
+          "domain": "www.bankofamerica.com",
+          "ip": "171.161.248.100",
+          "url": "https://www.bankofamerica.com",
+          "bytes_sent": 1100,
+          "bytes_recv": 41200,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:18:04+00:00"
+        }
+      ],
+      "event_count": 3
+    },
+    {
+      "cluster_id": "409ef786-bfe1-4a03-813e-142cdad54dca",
+      "confidence": 0.49125,
+      "events": [
+        {
+          "event_id": "e0920e4d-325f-4b7d-93e6-4bcf20974827",
+          "source": "browser_history",
+          "event_type": "URL_VISIT",
+          "description": "Please wait...",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": "",
+          "url": "http://secure-bankofamerica-verify.com/redirect?token=eyJhbGciOiJIUzI1NiJ9",
+          "bytes_sent": 0,
+          "bytes_recv": 0,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:15:24+00:00"
+        },
+        {
+          "event_id": "1c7263f4-4300-4a8e-8764-662e583c6499",
+          "source": "browser_history",
+          "event_type": "URL_VISIT",
+          "description": "Bank of America | Online Banking | Sign In",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "",
+          "url": "https://b0famerica-secure-login.ru/en/signin",
+          "bytes_sent": 0,
+          "bytes_recv": 0,
+          "confidence": 0.5,
+          "timestamp_utc": "2024-03-15T09:15:27+00:00"
+        }
+      ],
+      "event_count": 2
+    }
+  ],
+  "flags": [
+    {
+      "severity": "MEDIUM",
+      "description": "DNS query for 'c2-exfil.darkproxy.net' with no matching browser visit within \u00b1120s \u2014 possible non-browser malware or C2 beacon",
+      "timestamp_utc": "2024-03-15T09:19:05+00:00"
+    },
+    {
+      "severity": "MEDIUM",
+      "description": "DNS query for 'c2-exfil.darkproxy.net' with no matching browser visit within \u00b1120s \u2014 possible non-browser malware or C2 beacon",
+      "timestamp_utc": "2024-03-15T09:19:08+00:00"
+    },
+    {
+      "severity": "HIGH",
+      "description": "Executable 'svchost32.exe' written to disk with no corresponding process launch within 300s \u2014 possible staged malware or deferred execution",
+      "timestamp_utc": "2024-03-15T09:19:20+00:00"
+    },
+    {
+      "severity": "HIGH",
+      "description": "Shell 'cmd.exe' spawned by unexpected parent 'security_update.exe' \u2014 possible code execution via office macro, exploit, or LOLBin",
+      "timestamp_utc": "2024-03-15T09:18:52+00:00"
+    },
+    {
+      "severity": "HIGH",
+      "description": "Large outbound transfer of 184,320 bytes to c2-exfil.darkproxy.net \u2014 possible data exfiltration",
+      "timestamp_utc": "2024-03-15T09:19:06+00:00"
+    },
+    {
+      "severity": "MEDIUM",
+      "description": "DNS query for 'secure-bankofamerica-verify.com' has very low TTL (0s < 60s) \u2014 fast-flux or C2 infrastructure",
+      "timestamp_utc": "2024-03-15T09:15:21+00:00"
+    },
+    {
+      "severity": "MEDIUM",
+      "description": "DNS query for 'b0famerica-secure-login.ru' has very low TTL (30s < 60s) \u2014 fast-flux or C2 infrastructure",
+      "timestamp_utc": "2024-03-15T09:15:25+00:00"
+    },
+    {
+      "severity": "MEDIUM",
+      "description": "DNS query for 'b0famerica-secure-login.ru' has very low TTL (30s < 60s) \u2014 fast-flux or C2 infrastructure",
+      "timestamp_utc": "2024-03-15T09:17:43+00:00"
+    },
+    {
+      "severity": "MEDIUM",
+      "description": "DNS query for 'c2-exfil.darkproxy.net' has very low TTL (10s < 60s) \u2014 fast-flux or C2 infrastructure",
+      "timestamp_utc": "2024-03-15T09:19:05+00:00"
+    },
+    {
+      "severity": "MEDIUM",
+      "description": "DNS query for 'c2-exfil.darkproxy.net' has very low TTL (10s < 60s) \u2014 fast-flux or C2 infrastructure",
+      "timestamp_utc": "2024-03-15T09:19:08+00:00"
+    }
+  ]
+}

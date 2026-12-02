@@ -1,0 +1,55 @@
+{
+  "scenario": "Simulated Bank of America Phishing & C2 Exfiltration",
+  "description": "Known ground-truth attack stages for validating SCUBA correlation & reconstruction.",
+  "stages": [
+    {
+      "stage": "dns_phishing_redirect",
+      "timestamp_utc": "2024-03-15T09:14:58Z",
+      "domain": "secure-bankofamerica-verify.com",
+      "ip": "185.220.101.47",
+      "event_type": "DNS_QUERY"
+    },
+    {
+      "stage": "phishing_redirect_visit",
+      "timestamp_utc": "2024-03-15T09:15:08Z",
+      "domain": "secure-bankofamerica-verify.com",
+      "ip": "185.220.101.47",
+      "event_type": "URL_VISIT"
+    },
+    {
+      "stage": "credential_harvester_visit",
+      "timestamp_utc": "2024-03-15T09:15:11Z",
+      "domain": "b0famerica-secure-login.ru",
+      "ip": "91.108.4.200",
+      "event_type": "HTTP_REQUEST"
+    },
+    {
+      "stage": "credential_submission",
+      "timestamp_utc": "2024-03-15T09:17:14Z",
+      "domain": "b0famerica-secure-login.ru",
+      "ip": "91.108.4.200",
+      "event_type": "HTTP_REQUEST"
+    },
+    {
+      "stage": "c2_exfiltration",
+      "timestamp_utc": "2024-03-15T09:19:02Z",
+      "domain": "c2-exfil.darkproxy.net",
+      "ip": "91.108.4.201",
+      "event_type": "HTTP_REQUEST"
+    },
+    {
+      "stage": "secondary_payload_download",
+      "timestamp_utc": "2024-03-15T09:40:35Z",
+      "domain": "payload-cdn.xyz",
+      "ip": "185.220.101.52",
+      "event_type": "HTTP_REQUEST"
+    },
+    {
+      "stage": "tor_exfil_channel",
+      "timestamp_utc": "2024-03-15T10:51:22Z",
+      "domain": "tor-proxy.xyz",
+      "ip": "185.220.101.60",
+      "event_type": "HTTP_REQUEST"
+    }
+  ]
+}

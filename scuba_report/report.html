@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCUBA Forensic Report — SCB-20261121</title>
+<style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #0a0a0f;
+  color: #e0e0e0;
+  font-family: 'Segoe UI', system-ui, -apple-system, monospace;
+  font-size: 14px;
+  line-height: 1.6;
+}
+a { color: #4a90d9; text-decoration: none; }
+h1, h2, h3 { font-weight: 700; }
+
+/* Cover */
+.cover {
+  background: linear-gradient(135deg, #0a0a0f 0%, #1a0a1a 50%, #0a0f1a 100%);
+  border-bottom: 3px solid #ff2020;
+  padding: 60px 40px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255,0,0,0.03) 2px,
+    rgba(255,0,0,0.03) 4px
+  );
+  pointer-events: none;
+}
+.cover-logo {
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: 8px;
+  color: #ff2020;
+  text-shadow: 0 0 30px rgba(255,32,32,0.5);
+  margin-bottom: 8px;
+}
+.cover-sub {
+  font-size: 16px;
+  color: #888;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+.cover-meta {
+  display: inline-block;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 20px 40px;
+  margin: 0 auto;
+  text-align: left;
+}
+.cover-meta table { border-collapse: collapse; }
+.cover-meta td { padding: 4px 20px 4px 0; color: #aaa; }
+.cover-meta td:first-child { color: #666; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+.threat-badge {
+  display: inline-block;
+  padding: 4px 16px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #fff;
+  box-shadow: 0 0 15px currentColor;
+}
+
+/* Navigation */
+.nav {
+  background: #111118;
+  border-bottom: 1px solid #222;
+  padding: 12px 40px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+}
+.nav a {
+  color: #666;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+.nav a:hover { color: #ff4040; border-bottom-color: #ff4040; }
+
+/* Sections */
+.section {
+  padding: 40px;
+  border-bottom: 1px solid #1a1a2a;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.section-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ff4040;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #2a1a1a;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-title::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 24px;
+  background: #ff2020;
+  border-radius: 2px;
+}
+
+/* Stats table */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.stat-card {
+  background: #111118;
+  border: 1px solid #2a2a3a;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+}
+.stat-num {
+  font-size: 36px;
+  font-weight: 900;
+  color: #ff4040;
+  font-family: monospace;
+}
+.stat-label {
+  font-size: 11px;
+  color: #666;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.narrative {
+  background: #111118;
+  border-left: 4px solid #ff4040;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  color: #ccc;
+  line-height: 1.8;
+}
+
+/* Attack chain diagram */
+.chain-container {
+  overflow-x: auto;
+  background: #0d0d15;
+  border: 1px solid #2a2a3a;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+/* Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.data-table th {
+  background: #111118;
+  color: #666;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 2px solid #2a2a3a;
+}
+.data-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #1a1a2a;
+  vertical-align: top;
+  font-family: monospace;
+  font-size: 12px;
+}
+.data-table tr:hover td { background: #111120; }
+.data-table .ts { color: #7b68ee; white-space: nowrap; }
+.data-table .bytes { color: #e67e22; text-align: right; }
+.data-table .desc { color: #ccc; }
+.source-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #fff;
+}
+
+/* Clusters */
+.cluster {
+  background: #111118;
+  border: 1px solid #2a2a3a;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.cluster-header {
+  padding: 14px 18px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+  transition: background 0.2s;
+}
+.cluster-header:hover { background: #1a1a28; }
+.cluster-title { font-weight: 700; color: #e0e0e0; font-family: monospace; }
+.cluster-meta { font-size: 11px; color: #666; display: flex; gap: 16px; }
+.cluster-body { display: none; padding: 0 18px 14px; }
+.cluster-body.open { display: block; }
+.conf-bar {
+  display: inline-block;
+  height: 6px;
+  background: linear-gradient(90deg, #ff2020, #ffaa00);
+  border-radius: 3px;
+  vertical-align: middle;
+  margin-left: 8px;
+}
+
+/* Flags */
+.flag {
+  border-left: 4px solid;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  border-radius: 0 8px 8px 0;
+  background: rgba(255,255,255,0.03);
+}
+.flag-title { font-weight: 700; font-family: monospace; }
+.flag-desc { font-size: 12px; color: #aaa; margin-top: 4px; }
+
+/* IOC table */
+.ioc-type {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  background: #2a2a3a;
+  color: #aaa;
+  letter-spacing: 1px;
+}
+
+/* Footer */
+.footer {
+  background: #0d0d15;
+  border-top: 1px solid #1a1a2a;
+  padding: 20px 40px;
+  text-align: center;
+  color: #444;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0a0a0f; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #555; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cover { padding: 30px 20px; }
+  .section { padding: 20px; }
+  .nav { padding: 12px 20px; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-logo">SCUBA</div>
+  <div class="cover-sub">Forensic Investigation Report</div>
+  <div class="cover-meta">
+    <table>
+      <tr><td>CASE</td><td>SCB-20261121</td></tr>
+      <tr><td>HOST</td><td>MONKE</td></tr>
+      <tr><td>ANALYST</td><td>Mayank</td></tr>
+      <tr><td>DATE</td><td>2026-11-21</td></tr>
+      <tr><td>THREAT LEVEL</td><td><span class="threat-badge" style="background:#ff6600">HIGH</span></td></tr>
+    </table>
+  </div>
+</div>
+
+
+<nav class="nav">
+  <a href="#summary">Executive Summary</a>
+  <a href="#chain">Attack Chain</a>
+  <a href="#timeline">Timeline</a>
+  <a href="#clusters">Clusters</a>
+  <a href="#flags">Flags &amp; Anomalies</a>
+  <a href="#iocs">IOCs</a>
+</nav>
+
+
+<div id="summary" class="section">
+  <h2 class="section-title">Executive Summary</h2>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num">35</div>
+      <div class="stat-label">Events Analysed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Data Sources</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">7</div>
+      <div class="stat-label">Correlated Clusters</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">10</div>
+      <div class="stat-label">Anomalies Flagged</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:#ff2020">0</div>
+      <div class="stat-label">Critical Flags</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:#ff6600">3</div>
+      <div class="stat-label">High Flags</div>
+    </div>
+  </div>
+  <div class="narrative">Analysis of 35 events across 4 data sources identified 7 correlated evidence clusters and 10 forensic anomalies. The investigation reveals a HIGH threat posture with significant indicators of compromise. Additionally, 3 high-severity anomalies were detected requiring immediate investigation. All Indicators of Compromise (IOCs) are catalogued in the IOC section below. Recommend immediate isolation of affected systems and preservation of all forensic artifacts.</div>
+</div>
+
+
+<div id="chain" class="section">
+  <h2 class="section-title">Attack Chain Diagram</h2>
+  <div class="chain-container">
+    <svg xmlns="http://www.w3.org/2000/svg" width="2800" height="170" viewBox="0 0 2800 170" style="font-family:monospace;overflow-x:auto">
+<rect x="20" y="20" width="160" height="70" rx="6" fill="#7b68ee" fill-opacity="0.25" stroke="#7b68ee" stroke-width="2"/>
+<text x="100" y="38" text-anchor="middle" fill="#7b68ee" font-size="11" font-weight="bold">09:12</text>
+<text x="100" y="55" text-anchor="middle" fill="#ffffff" font-size="10">DNS A query:</text>
+<text x="100" y="68" text-anchor="middle" fill="#ffffff" font-size="10">mail.co…</text>
+<text x="100" y="96" text-anchor="middle" fill="#7b68ee" font-size="9">DNS LOGS</text>
+<line x1="180" y1="55" x2="240" y2="55" stroke="#888" stroke-width="2"/>
+<polygon points="242,50 250,55 242,60" fill="#888"/>
+<rect x="250" y="20" width="160" height="70" rx="6" fill="#e67e22" fill-opacity="0.25" stroke="#e67e22" stroke-width="2"/>
+<text x="330" y="38" text-anchor="middle" fill="#e67e22" font-size="11" font-weight="bold">09:12</text>
+<text x="330" y="55" text-anchor="middle" fill="#ffffff" font-size="10">HTTPS 192.168.1.105</text>
+<text x="330" y="68" text-anchor="middle" fill="#ffffff" font-size="10">…</text>
+<text x="330" y="96" text-anchor="middle" fill="#e67e22" font-size="9">NETWORK LO</text>
+<line x1="410" y1="55" x2="470" y2="55" stroke="#888" stroke-width="2"/>
+<polygon points="472,50 480,55 472,60" fill="#888"/>
+<rect x="480" y="20" width="160" height="70" rx="6" fill="#4a90d9" fill-opacity="0.25" stroke="#4a90d9" stroke-width="2"/>
+<text x="560" y="38" text-anchor="middle" fill="#4a90d9" font-size="11" font-weight="bold">09:12</text>
+<text x="560" y="55" text-anchor="middle" fill="#ffffff" font-size="10">Company Webmail -</text>
+<text x="560" y="68" text-anchor="middle" fill="#ffffff" font-size="10">In…</text>
+<text x="560" y="96" text-anchor="middle" fill="#4a90d9" font-size="9">BROWSER HI</text>
+<line x1="640" y1="55" x2="700" y2="55" stroke="#888" stroke-width="2"/>
+<polygon points="702,50 710,55 702,60" fill="#888"/>
+<rect x="710" y="20" width="160" height="70" rx="6" fill="#7b68ee" fill-opacity="0.25" stroke="#7b68ee" stroke-width="2"/>
+<text x="790" y="38" text-anchor="middle" fill="#7b68ee" font-size="11" font-weight="bold">09:15</text>
+<text x="790" y="55" text-anchor="middle" fill="#ffffff" font-size="10">DNS A query:</text>
+<text x="790" y="68" text-anchor="middle" fill="#ffffff" font-size="10">b0famer…</text>
+<text x="790" y="96" text-anchor="middle" fill="#7b68ee" font-size="9">DNS LOGS</text>
+<line x1="870" y1="55" x2="930" y2="55" stroke="#888" stroke-width="2"/>
+<polygon points="932,50 940,55 932,60" fill="#888"/>
+<rect x="940" y="20" width="160" height="70" rx="6" fill="#e67e22" fill-opacity="0.25" stroke="#e67e22" stroke-width="2"/>
+<text x="1020" y="38" text-anchor="middle" fill="#e67e22" font-size="11" font-weight="bold">09:15</text>
+<text x="1020" y="55" text-anchor="middle" fill="#ffffff" font-size="10">HTTPS 192.168.1.105</text>
+<text x="1020" y="68" text-anchor="middle" fill="#ffffff" font-size="10">…</text>
+<text x="1020" y="96" text-anchor="middle" fill="#e67e22" font-size="9">NETWORK LO</text>
+<line x1="1100" y1="55" x2="1160" y2="55" stroke="#888" stroke-width="2"/>
+<polygon points="1162,50 1170,55 1162,60" fill="#888"/>
+<rect x="1170" y="20" width="160" height="70" rx="6" fill="#4a90d9" fill-opacity="0.25" stroke="#4a90d9" stroke-width="2"/>
+<text x="1250" y="38" text-anchor="middle" fill="#4a90d9" font-size="11" font-weight="bold">09:15</text>
+<text x="1250" y="55" text-anchor="middle" fill="#ffffff" font-size="10">Bank of America |</text>
+<text x="1250" y="68" text-anchor="middle" fill="#ffffff" font-size="10">On…</text>
+<text x="1250" y="96" text-anchor="middle" fill="#4a90d9" font-size="9">BROWSER HI</text>
+<line x1="1330" y1="55" x2="1390" y2="55" stroke="#888" stroke-width="2"/>
+<polygon points="1392,50 1400,55 1392,60" fill="#888"/>
+<rect x="1400" y="20" width="160" height="70" rx="6" fill="#7b68ee" fill-opacity="0.25" stroke="#7b68ee" stroke-width="2"/>
+<text x="1480" y="38" text-anchor="middle" fill="#7b68ee" font-size="11" font-weight="bold">09:15</text>
+<text x="1480" y="55" text-anchor="middle" fill="#ffffff" font-size="10">DNS A query:</text>
+<text x="1480" y="68" text-anchor="middle" fill="#ffffff" font-size="10">secure-…</text>
+<text x="1480" y="96" text-anchor="middle" fill="#7b68ee" font-size="9">DNS LOGS</text>
+<line x1="1560" y1="55" x2="1620" y2="55" stroke="#888" stroke-width="2"/>
+<polygon points="1622,50 1630,55 1622,60" fill="#888"/>
+<rect x="1630" y="20" width="160" height="70" rx="6" fill="#7b68ee" fill-opacity="0.25" stroke="#7b68ee" stroke-width="2"/>
+<text x="1710" y="38" text-anchor="middle" fill="#7b68ee" font-size="11" font-weight="bold">09:15</text>
+<text x="1710" y="55" text-anchor="middle" fill="#ffffff" font-size="10">DNS MX query:</text>
+<text x="1710" y="68" text-anchor="middle" fill="#ffffff" font-size="10">secure…</text>
+<text x="1710" y="96" text-anchor="middle" fill="#7b68ee" font-size="9">DNS LOGS</text>
+<line x1="1790" y1="55" x2="1850" y2="55" stroke="#888" stroke-width="2"/>
+<polygon points="1852,50 1860,55 1852,60" fill="#888"/>
+<rect x="1860" y="20" width="160" height="70" rx="6" fill="#e67e22" fill-opacity="0.25" stroke="#e67e22" stroke-width="2"/>
+<text x="1940" y="38" text-anchor="middle" fill="#e67e22" font-size="11" font-weight="bold">09:15</text>
+<text x="1940" y="55" text-anchor="middle" fill="#ffffff" font-size="10">HTTP 192.168.1.105</text>
+<text x="1940" y="68" text-anchor="middle" fill="#ffffff" font-size="10">→…</text>
+<text x="1940" y="96" text-anchor="middle" fill="#e67e22" font-size="9">NETWORK LO</text>
+<line x1="2020" y1="55" x2="2080" y2="55" stroke="#888" stroke-width="2"/>
+<polygon points="2082,50 2090,55 2082,60" fill="#888"/>
+<rect x="2090" y="20" width="160" height="70" rx="6" fill="#4a90d9" fill-opacity="0.25" stroke="#4a90d9" stroke-width="2"/>
+<text x="2170" y="38" text-anchor="middle" fill="#4a90d9" font-size="11" font-weight="bold">09:15</text>
+<text x="2170" y="55" text-anchor="middle" fill="#ffffff" font-size="10">Redirecting...</text>
+<text x="2170" y="96" text-anchor="middle" fill="#4a90d9" font-size="9">BROWSER HI</text>
+<line x1="2250" y1="55" x2="2310" y2="55" stroke="#888" stroke-width="2"/>
+<polygon points="2312,50 2320,55 2312,60" fill="#888"/>
+<rect x="2320" y="20" width="160" height="70" rx="6" fill="#e67e22" fill-opacity="0.25" stroke="#e67e22" stroke-width="2"/>
+<text x="2400" y="38" text-anchor="middle" fill="#e67e22" font-size="11" font-weight="bold">09:15</text>
+<text x="2400" y="55" text-anchor="middle" fill="#ffffff" font-size="10">HTTP 192.168.1.105</text>
+<text x="2400" y="68" text-anchor="middle" fill="#ffffff" font-size="10">→…</text>
+<text x="2400" y="96" text-anchor="middle" fill="#e67e22" font-size="9">NETWORK LO</text>
+<line x1="2480" y1="55" x2="2540" y2="55" stroke="#888" stroke-width="2"/>
+<polygon points="2542,50 2550,55 2542,60" fill="#888"/>
+<rect x="2550" y="20" width="160" height="70" rx="6" fill="#4a90d9" fill-opacity="0.25" stroke="#4a90d9" stroke-width="2"/>
+<text x="2630" y="38" text-anchor="middle" fill="#4a90d9" font-size="11" font-weight="bold">09:15</text>
+<text x="2630" y="55" text-anchor="middle" fill="#ffffff" font-size="10">Please wait...</text>
+<text x="2630" y="96" text-anchor="middle" fill="#4a90d9" font-size="9">BROWSER HI</text>
+</svg>
+  </div>
+</div>
+
+
+<div id="timeline" class="section">
+  <h2 class="section-title">Chronological Event Timeline</h2>
+  <div style="overflow-x:auto">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Timestamp (UTC)</th>
+        <th>Source</th>
+        <th>Description</th>
+        <th>Bytes Sent</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+<tr>
+  <td class="ts">2024-03-15 09:12:00 UTC</td>
+  <td><span class="source-badge" style="background:#27ae60">SYSTEM LOGS</span></td>
+  <td class="desc">Browser process launched</td>
+  <td class="bytes">—</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:12:01 UTC</td>
+  <td><span class="source-badge" style="background:#7b68ee">DNS LOGS</span></td>
+  <td class="desc">DNS A query: mail.company.com → 203.0.113.50 (TTL=300, NOERROR)</td>
+  <td class="bytes">—</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:12:02 UTC</td>
+  <td><span class="source-badge" style="background:#e67e22">NETWORK LOGS</span></td>
+  <td class="desc">HTTPS 192.168.1.105 → 203.0.113.50:443 (ALLOW) B↑1842 B↓28450</td>
+  <td class="bytes">1,842</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:12:03 UTC</td>
+  <td><span class="source-badge" style="background:#4a90d9">BROWSER HISTORY</span></td>
+  <td class="desc">Company Webmail - Inbox</td>
+  <td class="bytes">—</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:14:47 UTC</td>
+  <td><span class="source-badge" style="background:#4a90d9">BROWSER HISTORY</span></td>
+  <td class="desc">RE: Urgent: Your account requires verification - Company Webmail</td>
+  <td class="bytes">—</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:15:19 UTC</td>
+  <td><span class="source-badge" style="background:#27ae60">SYSTEM LOGS</span></td>
+  <td class="desc">DNS query for secure-bankofamerica-verify.com initiated by chrome.exe</td>
+  <td class="bytes">—</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:15:20 UTC</td>
+  <td><span class="source-badge" style="background:#7b68ee">DNS LOGS</span></td>
+  <td class="desc">DNS A query: secure-bankofamerica-verify.com → 185.220.101.47 (TTL=60, NOERROR)</td>
+  <td class="bytes">—</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:15:21 UTC</td>
+  <td><span class="source-badge" style="background:#7b68ee">DNS LOGS</span></td>
+  <td class="desc">DNS MX query: secure-bankofamerica-verify.com → [] (TTL=0, NXDOMAIN)</td>
+  <td class="bytes">—</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:15:21 UTC</td>
+  <td><span class="source-badge" style="background:#e67e22">NETWORK LOGS</span></td>
+  <td class="desc">HTTP 192.168.1.105 → 185.220.101.47:80 (ALLOW) B↑512 B↓1024</td>
+  <td class="bytes">512</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:15:22 UTC</td>
+  <td><span class="source-badge" style="background:#4a90d9">BROWSER HISTORY</span></td>
+  <td class="desc">Redirecting...</td>
+  <td class="bytes">—</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:15:23 UTC</td>
+  <td><span class="source-badge" style="background:#e67e22">NETWORK LOGS</span></td>
+  <td class="desc">HTTP 192.168.1.105 → 185.220.101.47:80 (ALLOW) B↑634 B↓890</td>
+  <td class="bytes">634</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:15:24 UTC</td>
+  <td><span class="source-badge" style="background:#4a90d9">BROWSER HISTORY</span></td>
+  <td class="desc">Please wait...</td>
+  <td class="bytes">—</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:15:25 UTC</td>
+  <td><span class="source-badge" style="background:#7b68ee">DNS LOGS</span></td>
+  <td class="desc">DNS A query: b0famerica-secure-login.ru → 91.108.4.200 (TTL=30, NOERROR)</td>
+  <td class="bytes">—</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:15:26 UTC</td>
+  <td><span class="source-badge" style="background:#e67e22">NETWORK LOGS</span></td>
+  <td class="desc">HTTPS 192.168.1.105 → 91.108.4.200:443 (ALLOW) B↑2100 B↓89320</td>
+  <td class="bytes">2,100</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:15:27 UTC</td>
+  <td><span class="source-badge" style="background:#4a90d9">BROWSER HISTORY</span></td>
+  <td class="desc">Bank of America | Online Banking | Sign In</td>
+  <td class="bytes">—</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:17:11 UTC</td>
+  <td><span class="source-badge" style="background:#4a90d9">BROWSER HISTORY</span></td>
+  <td class="desc">Bank of America | Online Banking | Security Check</td>
+  <td class="bytes">—</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:17:12 UTC</td>
+  <td><span class="source-badge" style="background:#e67e22">NETWORK LOGS</span></td>
+  <td class="desc">HTTPS 192.168.1.105 → 91.108.4.200:443 (ALLOW) B↑4890 B↓3210</td>
+  <td class="bytes">4,890</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:17:43 UTC</td>
+  <td><span class="source-badge" style="background:#7b68ee">DNS LOGS</span></td>
+  <td class="desc">DNS A query: b0famerica-secure-login.ru → 91.108.4.200 (TTL=30, NOERROR)</td>
+  <td class="bytes">—</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:17:45 UTC</td>
+  <td><span class="source-badge" style="background:#4a90d9">BROWSER HISTORY</span></td>
+  <td class="desc"></td>
+  <td class="bytes">—</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:17:46 UTC</td>
+  <td><span class="source-badge" style="background:#e67e22">NETWORK LOGS</span></td>
+  <td class="desc">HTTPS 192.168.1.105 → 91.108.4.200:443 (ALLOW) B↑890 B↓2456780</td>
+  <td class="bytes">890</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:17:48 UTC</td>
+  <td><span class="source-badge" style="background:#27ae60">SYSTEM LOGS</span></td>
+  <td class="desc">Executable file written to Downloads folder</td>
+  <td class="bytes">—</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:17:55 UTC</td>
+  <td><span class="source-badge" style="background:#27ae60">SYSTEM LOGS</span></td>
+  <td class="desc">SmartScreen warning displayed — user bypassed (RunAnyway)</td>
+  <td class="bytes">—</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:18:01 UTC</td>
+  <td><span class="source-badge" style="background:#7b68ee">DNS LOGS</span></td>
+  <td class="desc">DNS A query: www.bankofamerica.com → 171.161.248.100 (TTL=600, NOERROR)</td>
+  <td class="bytes">—</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:18:03 UTC</td>
+  <td><span class="source-badge" style="background:#4a90d9">BROWSER HISTORY</span></td>
+  <td class="desc">Bank of America - Online Banking Sign In</td>
+  <td class="bytes">—</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:18:04 UTC</td>
+  <td><span class="source-badge" style="background:#e67e22">NETWORK LOGS</span></td>
+  <td class="desc">HTTPS 192.168.1.105 → 171.161.248.100:443 (ALLOW) B↑1100 B↓41200</td>
+  <td class="bytes">1,100</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:18:47 UTC</td>
+  <td><span class="source-badge" style="background:#27ae60">SYSTEM LOGS</span></td>
+  <td class="desc">Suspicious executable launched from Downloads</td>
+  <td class="bytes">—</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:18:52 UTC</td>
+  <td><span class="source-badge" style="background:#27ae60">SYSTEM LOGS</span></td>
+  <td class="desc">Base64-encoded PowerShell launched by suspicious process</td>
+  <td class="bytes">—</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:18:55 UTC</td>
+  <td><span class="source-badge" style="background:#27ae60">SYSTEM LOGS</span></td>
+  <td class="desc">Encoded PowerShell execution — possible reverse shell or data collection</td>
+  <td class="bytes">—</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:19:04 UTC</td>
+  <td><span class="source-badge" style="background:#27ae60">SYSTEM LOGS</span></td>
+  <td class="desc">PowerShell initiated connection to C2 host</td>
+  <td class="bytes">—</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:19:05 UTC</td>
+  <td><span class="source-badge" style="background:#7b68ee">DNS LOGS</span></td>
+  <td class="desc">DNS A query: c2-exfil.darkproxy.net → 91.108.4.201 (TTL=10, NOERROR)</td>
+  <td class="bytes">—</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:19:06 UTC</td>
+  <td><span class="source-badge" style="background:#e67e22">NETWORK LOGS</span></td>
+  <td class="desc">HTTPS 192.168.1.105 → 91.108.4.201:443 (ALLOW) B↑184320 B↓1024</td>
+  <td class="bytes">184,320</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:19:08 UTC</td>
+  <td><span class="source-badge" style="background:#7b68ee">DNS LOGS</span></td>
+  <td class="desc">DNS A query: c2-exfil.darkproxy.net → 91.108.4.201 (TTL=10, NOERROR)</td>
+  <td class="bytes">—</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:19:10 UTC</td>
+  <td><span class="source-badge" style="background:#e67e22">NETWORK LOGS</span></td>
+  <td class="desc">HTTPS 192.168.1.105 → 91.108.4.201:443 (ALLOW) B↑95100 B↓512</td>
+  <td class="bytes">95,100</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:19:15 UTC</td>
+  <td><span class="source-badge" style="background:#27ae60">SYSTEM LOGS</span></td>
+  <td class="desc">Persistence mechanism — malware added to autorun registry key</td>
+  <td class="bytes">—</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:19:20 UTC</td>
+  <td><span class="source-badge" style="background:#27ae60">SYSTEM LOGS</span></td>
+  <td class="desc">Malware copy written to AppData\Roaming for persistence</td>
+  <td class="bytes">—</td>
+</tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+
+<div id="clusters" class="section">
+  <h2 class="section-title">Correlated Evidence Clusters (Top 10)</h2>
+  
+<div class="cluster">
+  <div class="cluster-header" onclick="toggleCluster(0)">
+    <div>
+      <span class="cluster-title">unknown</span>
+      <span class="conf-bar" style="width:86px"></span>
+      <span style="color:#888;font-size:11px;margin-left:8px">86% confidence</span>
+    </div>
+    <div class="cluster-meta">
+      <span>3 events</span>
+      <span id="cluster-icon-0">▼</span>
+    </div>
+  </div>
+  <div id="cluster-body-0" class="cluster-body">
+    <table class="data-table">
+      <thead><tr><th>Timestamp</th><th>Source</th><th>Description</th></tr></thead>
+      <tbody>
+<tr>
+  <td class="ts">2024-03-15 09:15:25 UTC</td>
+  <td><span class="source-badge" style="background:#7b68ee">DNS LOGS</span></td>
+  <td class="desc">DNS A query: b0famerica-secure-login.ru → 91.108.4.200 (TTL=30, NOERROR)</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:15:26 UTC</td>
+  <td><span class="source-badge" style="background:#e67e22">NETWORK LOGS</span></td>
+  <td class="desc">HTTPS 192.168.1.105 → 91.108.4.200:443 (ALLOW) B↑2100 B↓89320</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:15:27 UTC</td>
+  <td><span class="source-badge" style="background:#4a90d9">BROWSER HISTORY</span></td>
+  <td class="desc">Bank of America | Online Banking | Sign In</td>
+</tr></tbody>
+    </table>
+  </div>
+</div>
+<div class="cluster">
+  <div class="cluster-header" onclick="toggleCluster(1)">
+    <div>
+      <span class="cluster-title">unknown</span>
+      <span class="conf-bar" style="width:82px"></span>
+      <span style="color:#888;font-size:11px;margin-left:8px">82% confidence</span>
+    </div>
+    <div class="cluster-meta">
+      <span>5 events</span>
+      <span id="cluster-icon-1">▼</span>
+    </div>
+  </div>
+  <div id="cluster-body-1" class="cluster-body">
+    <table class="data-table">
+      <thead><tr><th>Timestamp</th><th>Source</th><th>Description</th></tr></thead>
+      <tbody>
+<tr>
+  <td class="ts">2024-03-15 09:17:11 UTC</td>
+  <td><span class="source-badge" style="background:#4a90d9">BROWSER HISTORY</span></td>
+  <td class="desc">Bank of America | Online Banking | Security Check</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:17:12 UTC</td>
+  <td><span class="source-badge" style="background:#e67e22">NETWORK LOGS</span></td>
+  <td class="desc">HTTPS 192.168.1.105 → 91.108.4.200:443 (ALLOW) B↑4890 B↓3210</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:17:43 UTC</td>
+  <td><span class="source-badge" style="background:#7b68ee">DNS LOGS</span></td>
+  <td class="desc">DNS A query: b0famerica-secure-login.ru → 91.108.4.200 (TTL=30, NOERROR)</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:17:45 UTC</td>
+  <td><span class="source-badge" style="background:#4a90d9">BROWSER HISTORY</span></td>
+  <td class="desc"></td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:17:46 UTC</td>
+  <td><span class="source-badge" style="background:#e67e22">NETWORK LOGS</span></td>
+  <td class="desc">HTTPS 192.168.1.105 → 91.108.4.200:443 (ALLOW) B↑890 B↓2456780</td>
+</tr></tbody>
+    </table>
+  </div>
+</div>
+<div class="cluster">
+  <div class="cluster-header" onclick="toggleCluster(2)">
+    <div>
+      <span class="cluster-title">unknown</span>
+      <span class="conf-bar" style="width:78px"></span>
+      <span style="color:#888;font-size:11px;margin-left:8px">78% confidence</span>
+    </div>
+    <div class="cluster-meta">
+      <span>6 events</span>
+      <span id="cluster-icon-2">▼</span>
+    </div>
+  </div>
+  <div id="cluster-body-2" class="cluster-body">
+    <table class="data-table">
+      <thead><tr><th>Timestamp</th><th>Source</th><th>Description</th></tr></thead>
+      <tbody>
+<tr>
+  <td class="ts">2024-03-15 09:15:20 UTC</td>
+  <td><span class="source-badge" style="background:#7b68ee">DNS LOGS</span></td>
+  <td class="desc">DNS A query: secure-bankofamerica-verify.com → 185.220.101.47 (TTL=60, NOERROR)</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:15:21 UTC</td>
+  <td><span class="source-badge" style="background:#7b68ee">DNS LOGS</span></td>
+  <td class="desc">DNS MX query: secure-bankofamerica-verify.com → [] (TTL=0, NXDOMAIN)</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:15:21 UTC</td>
+  <td><span class="source-badge" style="background:#e67e22">NETWORK LOGS</span></td>
+  <td class="desc">HTTP 192.168.1.105 → 185.220.101.47:80 (ALLOW) B↑512 B↓1024</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:15:22 UTC</td>
+  <td><span class="source-badge" style="background:#4a90d9">BROWSER HISTORY</span></td>
+  <td class="desc">Redirecting...</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:15:23 UTC</td>
+  <td><span class="source-badge" style="background:#e67e22">NETWORK LOGS</span></td>
+  <td class="desc">HTTP 192.168.1.105 → 185.220.101.47:80 (ALLOW) B↑634 B↓890</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:15:24 UTC</td>
+  <td><span class="source-badge" style="background:#4a90d9">BROWSER HISTORY</span></td>
+  <td class="desc">Please wait...</td>
+</tr></tbody>
+    </table>
+  </div>
+</div>
+<div class="cluster">
+  <div class="cluster-header" onclick="toggleCluster(3)">
+    <div>
+      <span class="cluster-title">unknown</span>
+      <span class="conf-bar" style="width:75px"></span>
+      <span style="color:#888;font-size:11px;margin-left:8px">75% confidence</span>
+    </div>
+    <div class="cluster-meta">
+      <span>5 events</span>
+      <span id="cluster-icon-3">▼</span>
+    </div>
+  </div>
+  <div id="cluster-body-3" class="cluster-body">
+    <table class="data-table">
+      <thead><tr><th>Timestamp</th><th>Source</th><th>Description</th></tr></thead>
+      <tbody>
+<tr>
+  <td class="ts">2024-03-15 09:19:04 UTC</td>
+  <td><span class="source-badge" style="background:#27ae60">SYSTEM LOGS</span></td>
+  <td class="desc">PowerShell initiated connection to C2 host</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:19:05 UTC</td>
+  <td><span class="source-badge" style="background:#7b68ee">DNS LOGS</span></td>
+  <td class="desc">DNS A query: c2-exfil.darkproxy.net → 91.108.4.201 (TTL=10, NOERROR)</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:19:06 UTC</td>
+  <td><span class="source-badge" style="background:#e67e22">NETWORK LOGS</span></td>
+  <td class="desc">HTTPS 192.168.1.105 → 91.108.4.201:443 (ALLOW) B↑184320 B↓1024</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:19:08 UTC</td>
+  <td><span class="source-badge" style="background:#7b68ee">DNS LOGS</span></td>
+  <td class="desc">DNS A query: c2-exfil.darkproxy.net → 91.108.4.201 (TTL=10, NOERROR)</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:19:10 UTC</td>
+  <td><span class="source-badge" style="background:#e67e22">NETWORK LOGS</span></td>
+  <td class="desc">HTTPS 192.168.1.105 → 91.108.4.201:443 (ALLOW) B↑95100 B↓512</td>
+</tr></tbody>
+    </table>
+  </div>
+</div>
+<div class="cluster">
+  <div class="cluster-header" onclick="toggleCluster(4)">
+    <div>
+      <span class="cluster-title">unknown</span>
+      <span class="conf-bar" style="width:71px"></span>
+      <span style="color:#888;font-size:11px;margin-left:8px">71% confidence</span>
+    </div>
+    <div class="cluster-meta">
+      <span>3 events</span>
+      <span id="cluster-icon-4">▼</span>
+    </div>
+  </div>
+  <div id="cluster-body-4" class="cluster-body">
+    <table class="data-table">
+      <thead><tr><th>Timestamp</th><th>Source</th><th>Description</th></tr></thead>
+      <tbody>
+<tr>
+  <td class="ts">2024-03-15 09:12:01 UTC</td>
+  <td><span class="source-badge" style="background:#7b68ee">DNS LOGS</span></td>
+  <td class="desc">DNS A query: mail.company.com → 203.0.113.50 (TTL=300, NOERROR)</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:12:02 UTC</td>
+  <td><span class="source-badge" style="background:#e67e22">NETWORK LOGS</span></td>
+  <td class="desc">HTTPS 192.168.1.105 → 203.0.113.50:443 (ALLOW) B↑1842 B↓28450</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:12:03 UTC</td>
+  <td><span class="source-badge" style="background:#4a90d9">BROWSER HISTORY</span></td>
+  <td class="desc">Company Webmail - Inbox</td>
+</tr></tbody>
+    </table>
+  </div>
+</div>
+<div class="cluster">
+  <div class="cluster-header" onclick="toggleCluster(5)">
+    <div>
+      <span class="cluster-title">unknown</span>
+      <span class="conf-bar" style="width:71px"></span>
+      <span style="color:#888;font-size:11px;margin-left:8px">71% confidence</span>
+    </div>
+    <div class="cluster-meta">
+      <span>3 events</span>
+      <span id="cluster-icon-5">▼</span>
+    </div>
+  </div>
+  <div id="cluster-body-5" class="cluster-body">
+    <table class="data-table">
+      <thead><tr><th>Timestamp</th><th>Source</th><th>Description</th></tr></thead>
+      <tbody>
+<tr>
+  <td class="ts">2024-03-15 09:18:01 UTC</td>
+  <td><span class="source-badge" style="background:#7b68ee">DNS LOGS</span></td>
+  <td class="desc">DNS A query: www.bankofamerica.com → 171.161.248.100 (TTL=600, NOERROR)</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:18:03 UTC</td>
+  <td><span class="source-badge" style="background:#4a90d9">BROWSER HISTORY</span></td>
+  <td class="desc">Bank of America - Online Banking Sign In</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:18:04 UTC</td>
+  <td><span class="source-badge" style="background:#e67e22">NETWORK LOGS</span></td>
+  <td class="desc">HTTPS 192.168.1.105 → 171.161.248.100:443 (ALLOW) B↑1100 B↓41200</td>
+</tr></tbody>
+    </table>
+  </div>
+</div>
+<div class="cluster">
+  <div class="cluster-header" onclick="toggleCluster(6)">
+    <div>
+      <span class="cluster-title">unknown</span>
+      <span class="conf-bar" style="width:49px"></span>
+      <span style="color:#888;font-size:11px;margin-left:8px">49% confidence</span>
+    </div>
+    <div class="cluster-meta">
+      <span>2 events</span>
+      <span id="cluster-icon-6">▼</span>
+    </div>
+  </div>
+  <div id="cluster-body-6" class="cluster-body">
+    <table class="data-table">
+      <thead><tr><th>Timestamp</th><th>Source</th><th>Description</th></tr></thead>
+      <tbody>
+<tr>
+  <td class="ts">2024-03-15 09:15:24 UTC</td>
+  <td><span class="source-badge" style="background:#4a90d9">BROWSER HISTORY</span></td>
+  <td class="desc">Please wait...</td>
+</tr>
+<tr>
+  <td class="ts">2024-03-15 09:15:27 UTC</td>
+  <td><span class="source-badge" style="background:#4a90d9">BROWSER HISTORY</span></td>
+  <td class="desc">Bank of America | Online Banking | Sign In</td>
+</tr></tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+
+<div id="flags" class="section">
+  <h2 class="section-title">Forensic Gaps &amp; Anomalies</h2>
+  
+<div class="flag" style="border-color:#ffaa00">
+  <div class="flag-title" style="color:#ffaa00">[MEDIUM] f472decc-7ae1-486b-b49f-705c1e5c5922</div>
+  <div class="flag-desc">DNS query for &#39;c2-exfil.darkproxy.net&#39; with no matching browser visit within ±120s — possible non-browser malware or C2 beacon</div>
+  <div style="color:#555;font-size:11px;margin-top:4px">2024-03-15 09:19:05 UTC</div>
+</div>
+<div class="flag" style="border-color:#ffaa00">
+  <div class="flag-title" style="color:#ffaa00">[MEDIUM] 7cdf40c6-e86f-44c0-a134-3c633b7351db</div>
+  <div class="flag-desc">DNS query for &#39;c2-exfil.darkproxy.net&#39; with no matching browser visit within ±120s — possible non-browser malware or C2 beacon</div>
+  <div style="color:#555;font-size:11px;margin-top:4px">2024-03-15 09:19:08 UTC</div>
+</div>
+<div class="flag" style="border-color:#ff6600">
+  <div class="flag-title" style="color:#ff6600">[HIGH] 968e88ed-9734-4f7a-988d-62edab133600</div>
+  <div class="flag-desc">Executable &#39;svchost32.exe&#39; written to disk with no corresponding process launch within 300s — possible staged malware or deferred execution</div>
+  <div style="color:#555;font-size:11px;margin-top:4px">2024-03-15 09:19:20 UTC</div>
+</div>
+<div class="flag" style="border-color:#ff6600">
+  <div class="flag-title" style="color:#ff6600">[HIGH] 45f49816-fa5b-483b-b619-eee174b8516e</div>
+  <div class="flag-desc">Shell &#39;cmd.exe&#39; spawned by unexpected parent &#39;security_update.exe&#39; — possible code execution via office macro, exploit, or LOLBin</div>
+  <div style="color:#555;font-size:11px;margin-top:4px">2024-03-15 09:18:52 UTC</div>
+</div>
+<div class="flag" style="border-color:#ff6600">
+  <div class="flag-title" style="color:#ff6600">[HIGH] 68fd4504-d13f-4eef-9c7a-ce2da16e4190</div>
+  <div class="flag-desc">Large outbound transfer of 184,320 bytes to c2-exfil.darkproxy.net — possible data exfiltration</div>
+  <div style="color:#555;font-size:11px;margin-top:4px">2024-03-15 09:19:06 UTC</div>
+</div>
+<div class="flag" style="border-color:#ffaa00">
+  <div class="flag-title" style="color:#ffaa00">[MEDIUM] 914c11aa-97d5-4ca6-b28d-f98a81695f99</div>
+  <div class="flag-desc">DNS query for &#39;secure-bankofamerica-verify.com&#39; has very low TTL (0s &lt; 60s) — fast-flux or C2 infrastructure</div>
+  <div style="color:#555;font-size:11px;margin-top:4px">2024-03-15 09:15:21 UTC</div>
+</div>
+<div class="flag" style="border-color:#ffaa00">
+  <div class="flag-title" style="color:#ffaa00">[MEDIUM] e158d098-45aa-4537-8de3-80702b930d9d</div>
+  <div class="flag-desc">DNS query for &#39;b0famerica-secure-login.ru&#39; has very low TTL (30s &lt; 60s) — fast-flux or C2 infrastructure</div>
+  <div style="color:#555;font-size:11px;margin-top:4px">2024-03-15 09:15:25 UTC</div>
+</div>
+<div class="flag" style="border-color:#ffaa00">
+  <div class="flag-title" style="color:#ffaa00">[MEDIUM] 20948728-79cc-49a7-9439-34e3d6b40320</div>
+  <div class="flag-desc">DNS query for &#39;b0famerica-secure-login.ru&#39; has very low TTL (30s &lt; 60s) — fast-flux or C2 infrastructure</div>
+  <div style="color:#555;font-size:11px;margin-top:4px">2024-03-15 09:17:43 UTC</div>
+</div>
+<div class="flag" style="border-color:#ffaa00">
+  <div class="flag-title" style="color:#ffaa00">[MEDIUM] 6c1de899-0472-4f6e-9105-058c79567583</div>
+  <div class="flag-desc">DNS query for &#39;c2-exfil.darkproxy.net&#39; has very low TTL (10s &lt; 60s) — fast-flux or C2 infrastructure</div>
+  <div style="color:#555;font-size:11px;margin-top:4px">2024-03-15 09:19:05 UTC</div>
+</div>
+<div class="flag" style="border-color:#ffaa00">
+  <div class="flag-title" style="color:#ffaa00">[MEDIUM] 7d712583-8456-49ca-8547-e055884209d2</div>
+  <div class="flag-desc">DNS query for &#39;c2-exfil.darkproxy.net&#39; has very low TTL (10s &lt; 60s) — fast-flux or C2 infrastructure</div>
+  <div style="color:#555;font-size:11px;margin-top:4px">2024-03-15 09:19:08 UTC</div>
+</div>
+</div>
+
+
+<div id="iocs" class="section">
+  <h2 class="section-title">Indicators of Compromise (IOCs)</h2>
+  <div style="overflow-x:auto">
+  <table class="data-table">
+    <thead>
+      <tr><th>Type</th><th>Value</th><th>Context</th><th>Severity</th></tr>
+    </thead>
+    <tbody>
+      
+<tr>
+  <td><span class="ioc-type" style="background:#7b68ee20;color:#7b68ee">DOMAIN</span></td>
+  <td style="font-family:monospace;word-break:break-all">mail.company.com</td>
+  <td style="color:#888">Observed in dns_logs</td>
+  <td style="color:#ffaa00">MEDIUM</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#e67e2220;color:#e67e22">IP</span></td>
+  <td style="font-family:monospace;word-break:break-all">203.0.113.50</td>
+  <td style="color:#888">Network connection from dns_logs</td>
+  <td style="color:#ffaa00">MEDIUM</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#4a90d920;color:#4a90d9">URL</span></td>
+  <td style="font-family:monospace;word-break:break-all">https://mail.company.com</td>
+  <td style="color:#888">URL in network_logs</td>
+  <td style="color:#00cc66">LOW</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#4a90d920;color:#4a90d9">URL</span></td>
+  <td style="font-family:monospace;word-break:break-all">https://mail.company.com/inbox</td>
+  <td style="color:#888">URL in browser_history</td>
+  <td style="color:#00cc66">LOW</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#4a90d920;color:#4a90d9">URL</span></td>
+  <td style="font-family:monospace;word-break:break-all">https://mail.company.com/message/TXNnMzk4NzIx</td>
+  <td style="color:#888">URL in browser_history</td>
+  <td style="color:#00cc66">LOW</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#7b68ee20;color:#7b68ee">DOMAIN</span></td>
+  <td style="font-family:monospace;word-break:break-all">secure-bankofamerica-verify.com</td>
+  <td style="color:#888">Observed in dns_logs</td>
+  <td style="color:#ff6600">HIGH</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#e67e2220;color:#e67e22">IP</span></td>
+  <td style="font-family:monospace;word-break:break-all">185.220.101.47</td>
+  <td style="color:#888">Network connection from dns_logs</td>
+  <td style="color:#ff6600">HIGH</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#e67e2220;color:#e67e22">IP</span></td>
+  <td style="font-family:monospace;word-break:break-all">[]</td>
+  <td style="color:#888">Network connection from dns_logs</td>
+  <td style="color:#ff6600">HIGH</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#4a90d920;color:#4a90d9">URL</span></td>
+  <td style="font-family:monospace;word-break:break-all">http://secure-bankofamerica-verify.com</td>
+  <td style="color:#888">Suspicious URL in network_logs</td>
+  <td style="color:#ff6600">HIGH</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#4a90d920;color:#4a90d9">URL</span></td>
+  <td style="font-family:monospace;word-break:break-all">http://secure-bankofamerica-verify.com/click?id=TXNnMzk4NzIx&amp;usr=jdoe@company.com</td>
+  <td style="color:#888">Suspicious URL in browser_history</td>
+  <td style="color:#ff6600">HIGH</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#4a90d920;color:#4a90d9">URL</span></td>
+  <td style="font-family:monospace;word-break:break-all">http://secure-bankofamerica-verify.com/redirect?token=eyJhbGciOiJIUzI1NiJ9</td>
+  <td style="color:#888">Suspicious URL in browser_history</td>
+  <td style="color:#ff6600">HIGH</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#7b68ee20;color:#7b68ee">DOMAIN</span></td>
+  <td style="font-family:monospace;word-break:break-all">b0famerica-secure-login.ru</td>
+  <td style="color:#888">Observed in dns_logs</td>
+  <td style="color:#ff6600">HIGH</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#e67e2220;color:#e67e22">IP</span></td>
+  <td style="font-family:monospace;word-break:break-all">91.108.4.200</td>
+  <td style="color:#888">Network connection from dns_logs</td>
+  <td style="color:#ff6600">HIGH</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#4a90d920;color:#4a90d9">URL</span></td>
+  <td style="font-family:monospace;word-break:break-all">https://b0famerica-secure-login.ru</td>
+  <td style="color:#888">Suspicious URL in network_logs</td>
+  <td style="color:#ff6600">HIGH</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#4a90d920;color:#4a90d9">URL</span></td>
+  <td style="font-family:monospace;word-break:break-all">https://b0famerica-secure-login.ru/en/signin</td>
+  <td style="color:#888">Suspicious URL in browser_history</td>
+  <td style="color:#ff6600">HIGH</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#4a90d920;color:#4a90d9">URL</span></td>
+  <td style="font-family:monospace;word-break:break-all">https://b0famerica-secure-login.ru/en/signin/challenge</td>
+  <td style="color:#888">Suspicious URL in browser_history</td>
+  <td style="color:#ff6600">HIGH</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#4a90d920;color:#4a90d9">URL</span></td>
+  <td style="font-family:monospace;word-break:break-all">https://b0famerica-secure-login.ru/assets/security_update.exe</td>
+  <td style="color:#888">Suspicious URL in browser_history</td>
+  <td style="color:#ff6600">HIGH</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#7b68ee20;color:#7b68ee">DOMAIN</span></td>
+  <td style="font-family:monospace;word-break:break-all">www.bankofamerica.com</td>
+  <td style="color:#888">Observed in dns_logs</td>
+  <td style="color:#ff6600">HIGH</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#e67e2220;color:#e67e22">IP</span></td>
+  <td style="font-family:monospace;word-break:break-all">171.161.248.100</td>
+  <td style="color:#888">Network connection from dns_logs</td>
+  <td style="color:#ff6600">HIGH</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#4a90d920;color:#4a90d9">URL</span></td>
+  <td style="font-family:monospace;word-break:break-all">https://www.bankofamerica.com/online-banking/sign-in/</td>
+  <td style="color:#888">URL in browser_history</td>
+  <td style="color:#00cc66">LOW</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#4a90d920;color:#4a90d9">URL</span></td>
+  <td style="font-family:monospace;word-break:break-all">https://www.bankofamerica.com</td>
+  <td style="color:#888">URL in network_logs</td>
+  <td style="color:#00cc66">LOW</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#7b68ee20;color:#7b68ee">DOMAIN</span></td>
+  <td style="font-family:monospace;word-break:break-all">91.108.4.201</td>
+  <td style="color:#888">Observed in system_logs</td>
+  <td style="color:#ffaa00">MEDIUM</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#e67e2220;color:#e67e22">IP</span></td>
+  <td style="font-family:monospace;word-break:break-all">91.108.4.201</td>
+  <td style="color:#888">Network connection from system_logs</td>
+  <td style="color:#ffaa00">MEDIUM</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#7b68ee20;color:#7b68ee">DOMAIN</span></td>
+  <td style="font-family:monospace;word-break:break-all">c2-exfil.darkproxy.net</td>
+  <td style="color:#888">Observed in dns_logs</td>
+  <td style="color:#ff6600">HIGH</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#4a90d920;color:#4a90d9">URL</span></td>
+  <td style="font-family:monospace;word-break:break-all">https://c2-exfil.darkproxy.net</td>
+  <td style="color:#888">URL in network_logs</td>
+  <td style="color:#00cc66">LOW</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#c0392b20;color:#c0392b">REGISTRY</span></td>
+  <td style="font-family:monospace;word-break:break-all">HKCU\Software\Microsoft\Windows\CurrentVersion\Run</td>
+  <td style="color:#888">Registry activity in system_logs</td>
+  <td style="color:#ffaa00">MEDIUM</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#7b68ee20;color:#7b68ee">DOMAIN</span></td>
+  <td style="font-family:monospace;word-break:break-all">svchost32.exe</td>
+  <td style="color:#888">Flagged: Executable &#39;svchost32.exe&#39; written to disk with no corresponding process launch </td>
+  <td style="color:#ff6600">HIGH</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#7b68ee20;color:#7b68ee">DOMAIN</span></td>
+  <td style="font-family:monospace;word-break:break-all">cmd.exe</td>
+  <td style="color:#888">Flagged: Shell &#39;cmd.exe&#39; spawned by unexpected parent &#39;security_update.exe&#39; — possible co</td>
+  <td style="color:#ff6600">HIGH</td>
+</tr>
+<tr>
+  <td><span class="ioc-type" style="background:#7b68ee20;color:#7b68ee">DOMAIN</span></td>
+  <td style="font-family:monospace;word-break:break-all">update.exe</td>
+  <td style="color:#888">Flagged: Shell &#39;cmd.exe&#39; spawned by unexpected parent &#39;security_update.exe&#39; — possible co</td>
+  <td style="color:#ff6600">HIGH</td>
+</tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+
+<div class="footer">
+  SCUBA FORENSICS v1.0.0 &nbsp;|&nbsp;
+  Generated: 2026-11-21 04:51:26 UTC &nbsp;|&nbsp;
+  Confidential — For Authorized Use Only
+</div>
+
+<script>
+
+function toggleCluster(id) {
+  var body = document.getElementById('cluster-body-' + id);
+  var icon = document.getElementById('cluster-icon-' + id);
+  if (body) {
+    body.classList.toggle('open');
+    if (icon) icon.textContent = body.classList.contains('open') ? '▲' : '▼';
+  }
+}
+
+// Smooth scroll for nav
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.nav a').forEach(function(a) {
+    a.addEventListener('click', function(e) {
+      var target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+});
+
+</script>
+</body>
+</html>

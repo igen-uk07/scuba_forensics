@@ -1,0 +1,33 @@
+{
+  "scenario": "benign_day",
+  "entries": [
+    {
+      "id": "bd_b0",
+      "timestamp": "2025-09-13T09:00:02Z",
+      "url": "https://archlinux.org/",
+      "title": "archlinux.org",
+      "transition": "typed"
+    },
+    {
+      "id": "bd_b1",
+      "timestamp": "2025-09-13T09:00:47Z",
+      "url": "https://docs.python.org/",
+      "title": "docs.python.org",
+      "transition": "typed"
+    },
+    {
+      "id": "bd_b2",
+      "timestamp": "2025-09-13T09:01:32Z",
+      "url": "https://github.com/",
+      "title": "github.com",
+      "transition": "typed"
+    },
+    {
+      "id": "bd_b3",
+      "timestamp": "2025-09-13T09:02:17Z",
+      "url": "https://wikipedia.org/",
+      "title": "wikipedia.org",
+      "transition": "typed"
+    }
+  ]
+}

@@ -1,0 +1,1352 @@
+{
+  "report_metadata": {
+    "title": "Phishing Attack Chain Reconstruction Report",
+    "generated_at": "2026-11-03T11:24:29.791217+00:00",
+    "tool": "SCUBA FORENSICS Demo v0.1.0",
+    "host_analysed": "WORKSTATION-07",
+    "correlation_window_secs": 60
+  },
+  "statistics": {
+    "total_events": 35,
+    "sources": [
+      "browser_history",
+      "dns_logs",
+      "network_logs",
+      "system_logs"
+    ],
+    "correlated_clusters": 24,
+    "high_confidence_clusters": 22,
+    "flags_raised": 5,
+    "critical_flags": 1
+  },
+  "timeline": [
+    {
+      "id": "sys_001",
+      "timestamp": "2024-03-15 09:12:00 UTC",
+      "source": "system_logs",
+      "domain": "",
+      "ip": null,
+      "url": null,
+      "description": "[SYS ] PROCESS_START        | chrome.exe                pid=8124   | Browser process launched"
+    },
+    {
+      "id": "dns_001",
+      "timestamp": "2024-03-15 09:12:01 UTC",
+      "source": "dns_logs",
+      "domain": "mail.company.com",
+      "ip": "203.0.113.50",
+      "url": null,
+      "description": "[DNS ] Query A    mail.company.com                              \u2192 203.0.113.50  (TTL=300s)"
+    },
+    {
+      "id": "net_001",
+      "timestamp": "2024-03-15 09:12:02 UTC",
+      "source": "network_logs",
+      "domain": "mail.company.com",
+      "ip": "203.0.113.50",
+      "url": null,
+      "description": "[NET ] HTTPS 192.168.1.105:49201 \u2192 mail.company.com (203.0.113.50) \u2191   1,842B \u2193   28,450B"
+    },
+    {
+      "id": "bh_001",
+      "timestamp": "2024-03-15 09:12:03 UTC",
+      "source": "browser_history",
+      "domain": "mail.company.com",
+      "ip": null,
+      "url": "https://mail.company.com/inbox",
+      "description": "[Browser] Visited https://mail.company.com/inbox | title: Company Webmail - Inbox"
+    },
+    {
+      "id": "bh_002",
+      "timestamp": "2024-03-15 09:14:47 UTC",
+      "source": "browser_history",
+      "domain": "mail.company.com",
+      "ip": null,
+      "url": "https://mail.company.com/message/TXNnMzk4NzIx",
+      "description": "[Browser] Visited https://mail.company.com/message/TXNnMzk4NzIx | title: RE: Urgent: Your account requires verification - Company Web"
+    },
+    {
+      "id": "sys_002",
+      "timestamp": "2024-03-15 09:15:19 UTC",
+      "source": "system_logs",
+      "domain": "",
+      "ip": null,
+      "url": null,
+      "description": "[SYS ] DNS_CLIENT           | chrome.exe                pid=8124   | DNS query for secure-bankofamerica-verify.com initiated by chrome.exe"
+    },
+    {
+      "id": "dns_002",
+      "timestamp": "2024-03-15 09:15:20 UTC",
+      "source": "dns_logs",
+      "domain": "secure-bankofamerica-verify.com",
+      "ip": "185.220.101.47",
+      "url": null,
+      "description": "[DNS ] Query A    secure-bankofamerica-verify.com               \u2192 185.220.101.47  (TTL=60s)"
+    },
+    {
+      "id": "dns_003",
+      "timestamp": "2024-03-15 09:15:21 UTC",
+      "source": "dns_logs",
+      "domain": "secure-bankofamerica-verify.com",
+      "ip": null,
+      "url": null,
+      "description": "[DNS ] Query MX   secure-bankofamerica-verify.com               \u2192 NXDOMAIN  (TTL=0s)"
+    },
+    {
+      "id": "net_002",
+      "timestamp": "2024-03-15 09:15:21 UTC",
+      "source": "network_logs",
+      "domain": "secure-bankofamerica-verify.com",
+      "ip": "185.220.101.47",
+      "url": null,
+      "description": "[NET ] HTTP  192.168.1.105:49287 \u2192 secure-bankofamerica-verify.com (185.220.101.47) \u2191     512B \u2193    1,024B"
+    },
+    {
+      "id": "bh_003",
+      "timestamp": "2024-03-15 09:15:22 UTC",
+      "source": "browser_history",
+      "domain": "secure-bankofamerica-verify.com",
+      "ip": null,
+      "url": "http://secure-bankofamerica-verify.com/click?id=TXNnMzk4NzIx&usr=jdoe@company.com",
+      "description": "[Browser] Visited http://secure-bankofamerica-verify.com/click?id=TXNnMzk4NzIx&usr=jdoe@company.co | title: Redirecting..."
+    },
+    {
+      "id": "net_003",
+      "timestamp": "2024-03-15 09:15:23 UTC",
+      "source": "network_logs",
+      "domain": "secure-bankofamerica-verify.com",
+      "ip": "185.220.101.47",
+      "url": null,
+      "description": "[NET ] HTTP  192.168.1.105:49288 \u2192 secure-bankofamerica-verify.com (185.220.101.47) \u2191     634B \u2193      890B"
+    },
+    {
+      "id": "bh_004",
+      "timestamp": "2024-03-15 09:15:24 UTC",
+      "source": "browser_history",
+      "domain": "secure-bankofamerica-verify.com",
+      "ip": null,
+      "url": "http://secure-bankofamerica-verify.com/redirect?token=eyJhbGciOiJIUzI1NiJ9",
+      "description": "[Browser] Visited http://secure-bankofamerica-verify.com/redirect?token=eyJhbGciOiJIUzI1NiJ9 | title: Please wait..."
+    },
+    {
+      "id": "dns_004",
+      "timestamp": "2024-03-15 09:15:25 UTC",
+      "source": "dns_logs",
+      "domain": "b0famerica-secure-login.ru",
+      "ip": "91.108.4.200",
+      "url": null,
+      "description": "[DNS ] Query A    b0famerica-secure-login.ru                    \u2192 91.108.4.200  (TTL=30s)"
+    },
+    {
+      "id": "net_004",
+      "timestamp": "2024-03-15 09:15:26 UTC",
+      "source": "network_logs",
+      "domain": "b0famerica-secure-login.ru",
+      "ip": "91.108.4.200",
+      "url": null,
+      "description": "[NET ] HTTPS 192.168.1.105:49290 \u2192 b0famerica-secure-login.ru (91.108.4.200) \u2191   2,100B \u2193   89,320B"
+    },
+    {
+      "id": "bh_005",
+      "timestamp": "2024-03-15 09:15:27 UTC",
+      "source": "browser_history",
+      "domain": "b0famerica-secure-login.ru",
+      "ip": null,
+      "url": "https://b0famerica-secure-login.ru/en/signin",
+      "description": "[Browser] Visited https://b0famerica-secure-login.ru/en/signin | title: Bank of America | Online Banking | Sign In"
+    },
+    {
+      "id": "bh_006",
+      "timestamp": "2024-03-15 09:17:11 UTC",
+      "source": "browser_history",
+      "domain": "b0famerica-secure-login.ru",
+      "ip": null,
+      "url": "https://b0famerica-secure-login.ru/en/signin/challenge",
+      "description": "[Browser] Visited https://b0famerica-secure-login.ru/en/signin/challenge | title: Bank of America | Online Banking | Security Check"
+    },
+    {
+      "id": "net_005",
+      "timestamp": "2024-03-15 09:17:12 UTC",
+      "source": "network_logs",
+      "domain": "b0famerica-secure-login.ru",
+      "ip": "91.108.4.200",
+      "url": null,
+      "description": "[NET ] HTTPS 192.168.1.105:49291 \u2192 b0famerica-secure-login.ru (91.108.4.200) \u2191   4,890B \u2193    3,210B  \u26a0 POST /en/signin \u2014 credential submission detected"
+    },
+    {
+      "id": "dns_005",
+      "timestamp": "2024-03-15 09:17:43 UTC",
+      "source": "dns_logs",
+      "domain": "b0famerica-secure-login.ru",
+      "ip": "91.108.4.200",
+      "url": null,
+      "description": "[DNS ] Query A    b0famerica-secure-login.ru                    \u2192 91.108.4.200  (TTL=30s)"
+    },
+    {
+      "id": "bh_007",
+      "timestamp": "2024-03-15 09:17:45 UTC",
+      "source": "browser_history",
+      "domain": "b0famerica-secure-login.ru",
+      "ip": null,
+      "url": "https://b0famerica-secure-login.ru/assets/security_update.exe",
+      "description": "[Browser] Visited https://b0famerica-secure-login.ru/assets/security_update.exe | title: "
+    },
+    {
+      "id": "net_006",
+      "timestamp": "2024-03-15 09:17:46 UTC",
+      "source": "network_logs",
+      "domain": "b0famerica-secure-login.ru",
+      "ip": "91.108.4.200",
+      "url": null,
+      "description": "[NET ] HTTPS 192.168.1.105:49295 \u2192 b0famerica-secure-login.ru (91.108.4.200) \u2191     890B \u21932,456,780B  \u26a0 Large binary download \u2014 security_update.exe"
+    },
+    {
+      "id": "sys_003",
+      "timestamp": "2024-03-15 09:17:48 UTC",
+      "source": "system_logs",
+      "domain": "",
+      "ip": null,
+      "url": null,
+      "description": "[SYS ] FILE_CREATE          | chrome.exe                pid=8124   | Executable file written to Downloads folder"
+    },
+    {
+      "id": "sys_004",
+      "timestamp": "2024-03-15 09:17:55 UTC",
+      "source": "system_logs",
+      "domain": "",
+      "ip": null,
+      "url": null,
+      "description": "[SYS ] SMARTSCREEN_WARN     | chrome.exe                pid=8124   | SmartScreen warning displayed \u2014 user bypassed (RunAnyway)"
+    },
+    {
+      "id": "dns_006",
+      "timestamp": "2024-03-15 09:18:01 UTC",
+      "source": "dns_logs",
+      "domain": "www.bankofamerica.com",
+      "ip": "171.161.248.100",
+      "url": null,
+      "description": "[DNS ] Query A    www.bankofamerica.com                         \u2192 171.161.248.100  (TTL=600s)"
+    },
+    {
+      "id": "bh_008",
+      "timestamp": "2024-03-15 09:18:03 UTC",
+      "source": "browser_history",
+      "domain": "www.bankofamerica.com",
+      "ip": null,
+      "url": "https://www.bankofamerica.com/online-banking/sign-in/",
+      "description": "[Browser] Visited https://www.bankofamerica.com/online-banking/sign-in/ | title: Bank of America - Online Banking Sign In"
+    },
+    {
+      "id": "net_007",
+      "timestamp": "2024-03-15 09:18:04 UTC",
+      "source": "network_logs",
+      "domain": "www.bankofamerica.com",
+      "ip": "171.161.248.100",
+      "url": null,
+      "description": "[NET ] HTTPS 192.168.1.105:49300 \u2192 www.bankofamerica.com (171.161.248.100) \u2191   1,100B \u2193   41,200B"
+    },
+    {
+      "id": "sys_005",
+      "timestamp": "2024-03-15 09:18:47 UTC",
+      "source": "system_logs",
+      "domain": "",
+      "ip": null,
+      "url": null,
+      "description": "[SYS ] PROCESS_START        | security_update.exe       pid=9342   | Suspicious executable launched from Downloads"
+    },
+    {
+      "id": "sys_006",
+      "timestamp": "2024-03-15 09:18:52 UTC",
+      "source": "system_logs",
+      "domain": "",
+      "ip": null,
+      "url": null,
+      "description": "[SYS ] PROCESS_START        | cmd.exe                   pid=9401   | Base64-encoded PowerShell launched by suspicious process"
+    },
+    {
+      "id": "sys_007",
+      "timestamp": "2024-03-15 09:18:55 UTC",
+      "source": "system_logs",
+      "domain": "",
+      "ip": null,
+      "url": null,
+      "description": "[SYS ] PROCESS_START        | powershell.exe            pid=9408   | Encoded PowerShell execution \u2014 possible reverse shell or data collection"
+    },
+    {
+      "id": "sys_008",
+      "timestamp": "2024-03-15 09:19:04 UTC",
+      "source": "system_logs",
+      "domain": "c2-exfil.darkproxy.net",
+      "ip": "91.108.4.201",
+      "url": null,
+      "description": "[SYS ] NETWORK_CONNECT      | powershell.exe            pid=9408   | PowerShell initiated connection to C2 host"
+    },
+    {
+      "id": "dns_007",
+      "timestamp": "2024-03-15 09:19:05 UTC",
+      "source": "dns_logs",
+      "domain": "c2-exfil.darkproxy.net",
+      "ip": "91.108.4.201",
+      "url": null,
+      "description": "[DNS ] Query A    c2-exfil.darkproxy.net                        \u2192 91.108.4.201  (TTL=10s)"
+    },
+    {
+      "id": "net_008",
+      "timestamp": "2024-03-15 09:19:06 UTC",
+      "source": "network_logs",
+      "domain": "c2-exfil.darkproxy.net",
+      "ip": "91.108.4.201",
+      "url": null,
+      "description": "[NET ] HTTPS 192.168.1.105:49318 \u2192 c2-exfil.darkproxy.net (91.108.4.201) \u2191 184,320B \u2193    1,024B  \u26a0 Anomalous outbound transfer \u2014 possible credential/data exfiltration"
+    },
+    {
+      "id": "dns_008",
+      "timestamp": "2024-03-15 09:19:08 UTC",
+      "source": "dns_logs",
+      "domain": "c2-exfil.darkproxy.net",
+      "ip": "91.108.4.201",
+      "url": null,
+      "description": "[DNS ] Query A    c2-exfil.darkproxy.net                        \u2192 91.108.4.201  (TTL=10s)"
+    },
+    {
+      "id": "net_009",
+      "timestamp": "2024-03-15 09:19:10 UTC",
+      "source": "network_logs",
+      "domain": "c2-exfil.darkproxy.net",
+      "ip": "91.108.4.201",
+      "url": null,
+      "description": "[NET ] HTTPS 192.168.1.105:49322 \u2192 c2-exfil.darkproxy.net (91.108.4.201) \u2191  95,100B \u2193      512B  \u26a0 Follow-up exfiltration burst"
+    },
+    {
+      "id": "sys_009",
+      "timestamp": "2024-03-15 09:19:15 UTC",
+      "source": "system_logs",
+      "domain": "",
+      "ip": null,
+      "url": null,
+      "description": "[SYS ] REGISTRY_SET         | powershell.exe            pid=9408   | Persistence mechanism \u2014 malware added to autorun registry key"
+    },
+    {
+      "id": "sys_010",
+      "timestamp": "2024-03-15 09:19:20 UTC",
+      "source": "system_logs",
+      "domain": "",
+      "ip": null,
+      "url": null,
+      "description": "[SYS ] FILE_CREATE          | powershell.exe            pid=9408   | Malware copy written to AppData\\Roaming for persistence"
+    }
+  ],
+  "correlated_clusters": [
+    {
+      "indicator": "secure-bankofamerica-verify.com",
+      "sources": [
+        "browser_history",
+        "dns_logs",
+        "network_logs"
+      ],
+      "span_secs": 4.0,
+      "confidence": "HIGH (100%)",
+      "confidence_score": 1.0,
+      "events": [
+        {
+          "id": "dns_002",
+          "timestamp": "2024-03-15 09:15:20 UTC",
+          "source": "dns_logs",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": "185.220.101.47",
+          "url": null,
+          "description": "[DNS ] Query A    secure-bankofamerica-verify.com               \u2192 185.220.101.47  (TTL=60s)"
+        },
+        {
+          "id": "dns_003",
+          "timestamp": "2024-03-15 09:15:21 UTC",
+          "source": "dns_logs",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": null,
+          "url": null,
+          "description": "[DNS ] Query MX   secure-bankofamerica-verify.com               \u2192 NXDOMAIN  (TTL=0s)"
+        },
+        {
+          "id": "net_002",
+          "timestamp": "2024-03-15 09:15:21 UTC",
+          "source": "network_logs",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": "185.220.101.47",
+          "url": null,
+          "description": "[NET ] HTTP  192.168.1.105:49287 \u2192 secure-bankofamerica-verify.com (185.220.101.47) \u2191     512B \u2193    1,024B"
+        },
+        {
+          "id": "bh_003",
+          "timestamp": "2024-03-15 09:15:22 UTC",
+          "source": "browser_history",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": null,
+          "url": "http://secure-bankofamerica-verify.com/click?id=TXNnMzk4NzIx&usr=jdoe@company.com",
+          "description": "[Browser] Visited http://secure-bankofamerica-verify.com/click?id=TXNnMzk4NzIx&usr=jdoe@company.co | title: Redirecting..."
+        },
+        {
+          "id": "net_003",
+          "timestamp": "2024-03-15 09:15:23 UTC",
+          "source": "network_logs",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": "185.220.101.47",
+          "url": null,
+          "description": "[NET ] HTTP  192.168.1.105:49288 \u2192 secure-bankofamerica-verify.com (185.220.101.47) \u2191     634B \u2193      890B"
+        },
+        {
+          "id": "bh_004",
+          "timestamp": "2024-03-15 09:15:24 UTC",
+          "source": "browser_history",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": null,
+          "url": "http://secure-bankofamerica-verify.com/redirect?token=eyJhbGciOiJIUzI1NiJ9",
+          "description": "[Browser] Visited http://secure-bankofamerica-verify.com/redirect?token=eyJhbGciOiJIUzI1NiJ9 | title: Please wait..."
+        }
+      ]
+    },
+    {
+      "indicator": "b0famerica-secure-login.ru",
+      "sources": [
+        "browser_history",
+        "dns_logs",
+        "network_logs"
+      ],
+      "span_secs": 35.0,
+      "confidence": "HIGH (95%)",
+      "confidence_score": 0.946,
+      "events": [
+        {
+          "id": "bh_006",
+          "timestamp": "2024-03-15 09:17:11 UTC",
+          "source": "browser_history",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": null,
+          "url": "https://b0famerica-secure-login.ru/en/signin/challenge",
+          "description": "[Browser] Visited https://b0famerica-secure-login.ru/en/signin/challenge | title: Bank of America | Online Banking | Security Check"
+        },
+        {
+          "id": "net_005",
+          "timestamp": "2024-03-15 09:17:12 UTC",
+          "source": "network_logs",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "91.108.4.200",
+          "url": null,
+          "description": "[NET ] HTTPS 192.168.1.105:49291 \u2192 b0famerica-secure-login.ru (91.108.4.200) \u2191   4,890B \u2193    3,210B  \u26a0 POST /en/signin \u2014 credential submission detected"
+        },
+        {
+          "id": "dns_005",
+          "timestamp": "2024-03-15 09:17:43 UTC",
+          "source": "dns_logs",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "91.108.4.200",
+          "url": null,
+          "description": "[DNS ] Query A    b0famerica-secure-login.ru                    \u2192 91.108.4.200  (TTL=30s)"
+        },
+        {
+          "id": "bh_007",
+          "timestamp": "2024-03-15 09:17:45 UTC",
+          "source": "browser_history",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": null,
+          "url": "https://b0famerica-secure-login.ru/assets/security_update.exe",
+          "description": "[Browser] Visited https://b0famerica-secure-login.ru/assets/security_update.exe | title: "
+        },
+        {
+          "id": "net_006",
+          "timestamp": "2024-03-15 09:17:46 UTC",
+          "source": "network_logs",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "91.108.4.200",
+          "url": null,
+          "description": "[NET ] HTTPS 192.168.1.105:49295 \u2192 b0famerica-secure-login.ru (91.108.4.200) \u2191     890B \u21932,456,780B  \u26a0 Large binary download \u2014 security_update.exe"
+        }
+      ]
+    },
+    {
+      "indicator": "c2-exfil.darkproxy.net",
+      "sources": [
+        "dns_logs",
+        "network_logs",
+        "system_logs"
+      ],
+      "span_secs": 6.0,
+      "confidence": "HIGH (100%)",
+      "confidence_score": 1.0,
+      "events": [
+        {
+          "id": "sys_008",
+          "timestamp": "2024-03-15 09:19:04 UTC",
+          "source": "system_logs",
+          "domain": "c2-exfil.darkproxy.net",
+          "ip": "91.108.4.201",
+          "url": null,
+          "description": "[SYS ] NETWORK_CONNECT      | powershell.exe            pid=9408   | PowerShell initiated connection to C2 host"
+        },
+        {
+          "id": "dns_007",
+          "timestamp": "2024-03-15 09:19:05 UTC",
+          "source": "dns_logs",
+          "domain": "c2-exfil.darkproxy.net",
+          "ip": "91.108.4.201",
+          "url": null,
+          "description": "[DNS ] Query A    c2-exfil.darkproxy.net                        \u2192 91.108.4.201  (TTL=10s)"
+        },
+        {
+          "id": "net_008",
+          "timestamp": "2024-03-15 09:19:06 UTC",
+          "source": "network_logs",
+          "domain": "c2-exfil.darkproxy.net",
+          "ip": "91.108.4.201",
+          "url": null,
+          "description": "[NET ] HTTPS 192.168.1.105:49318 \u2192 c2-exfil.darkproxy.net (91.108.4.201) \u2191 184,320B \u2193    1,024B  \u26a0 Anomalous outbound transfer \u2014 possible credential/data exfiltration"
+        },
+        {
+          "id": "dns_008",
+          "timestamp": "2024-03-15 09:19:08 UTC",
+          "source": "dns_logs",
+          "domain": "c2-exfil.darkproxy.net",
+          "ip": "91.108.4.201",
+          "url": null,
+          "description": "[DNS ] Query A    c2-exfil.darkproxy.net                        \u2192 91.108.4.201  (TTL=10s)"
+        },
+        {
+          "id": "net_009",
+          "timestamp": "2024-03-15 09:19:10 UTC",
+          "source": "network_logs",
+          "domain": "c2-exfil.darkproxy.net",
+          "ip": "91.108.4.201",
+          "url": null,
+          "description": "[NET ] HTTPS 192.168.1.105:49322 \u2192 c2-exfil.darkproxy.net (91.108.4.201) \u2191  95,100B \u2193      512B  \u26a0 Follow-up exfiltration burst"
+        }
+      ]
+    },
+    {
+      "indicator": "secure-bankofamerica-verify.com",
+      "sources": [
+        "browser_history",
+        "dns_logs",
+        "network_logs"
+      ],
+      "span_secs": 3.0,
+      "confidence": "HIGH (100%)",
+      "confidence_score": 1.0,
+      "events": [
+        {
+          "id": "dns_002",
+          "timestamp": "2024-03-15 09:15:20 UTC",
+          "source": "dns_logs",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": "185.220.101.47",
+          "url": null,
+          "description": "[DNS ] Query A    secure-bankofamerica-verify.com               \u2192 185.220.101.47  (TTL=60s)"
+        },
+        {
+          "id": "dns_003",
+          "timestamp": "2024-03-15 09:15:21 UTC",
+          "source": "dns_logs",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": null,
+          "url": null,
+          "description": "[DNS ] Query MX   secure-bankofamerica-verify.com               \u2192 NXDOMAIN  (TTL=0s)"
+        },
+        {
+          "id": "net_002",
+          "timestamp": "2024-03-15 09:15:21 UTC",
+          "source": "network_logs",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": "185.220.101.47",
+          "url": null,
+          "description": "[NET ] HTTP  192.168.1.105:49287 \u2192 secure-bankofamerica-verify.com (185.220.101.47) \u2191     512B \u2193    1,024B"
+        },
+        {
+          "id": "bh_003",
+          "timestamp": "2024-03-15 09:15:22 UTC",
+          "source": "browser_history",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": null,
+          "url": "http://secure-bankofamerica-verify.com/click?id=TXNnMzk4NzIx&usr=jdoe@company.com",
+          "description": "[Browser] Visited http://secure-bankofamerica-verify.com/click?id=TXNnMzk4NzIx&usr=jdoe@company.co | title: Redirecting..."
+        },
+        {
+          "id": "net_003",
+          "timestamp": "2024-03-15 09:15:23 UTC",
+          "source": "network_logs",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": "185.220.101.47",
+          "url": null,
+          "description": "[NET ] HTTP  192.168.1.105:49288 \u2192 secure-bankofamerica-verify.com (185.220.101.47) \u2191     634B \u2193      890B"
+        }
+      ]
+    },
+    {
+      "indicator": "b0famerica-secure-login.ru",
+      "sources": [
+        "browser_history",
+        "dns_logs",
+        "network_logs"
+      ],
+      "span_secs": 34.0,
+      "confidence": "HIGH (95%)",
+      "confidence_score": 0.952,
+      "events": [
+        {
+          "id": "bh_006",
+          "timestamp": "2024-03-15 09:17:11 UTC",
+          "source": "browser_history",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": null,
+          "url": "https://b0famerica-secure-login.ru/en/signin/challenge",
+          "description": "[Browser] Visited https://b0famerica-secure-login.ru/en/signin/challenge | title: Bank of America | Online Banking | Security Check"
+        },
+        {
+          "id": "net_005",
+          "timestamp": "2024-03-15 09:17:12 UTC",
+          "source": "network_logs",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "91.108.4.200",
+          "url": null,
+          "description": "[NET ] HTTPS 192.168.1.105:49291 \u2192 b0famerica-secure-login.ru (91.108.4.200) \u2191   4,890B \u2193    3,210B  \u26a0 POST /en/signin \u2014 credential submission detected"
+        },
+        {
+          "id": "dns_005",
+          "timestamp": "2024-03-15 09:17:43 UTC",
+          "source": "dns_logs",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "91.108.4.200",
+          "url": null,
+          "description": "[DNS ] Query A    b0famerica-secure-login.ru                    \u2192 91.108.4.200  (TTL=30s)"
+        },
+        {
+          "id": "bh_007",
+          "timestamp": "2024-03-15 09:17:45 UTC",
+          "source": "browser_history",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": null,
+          "url": "https://b0famerica-secure-login.ru/assets/security_update.exe",
+          "description": "[Browser] Visited https://b0famerica-secure-login.ru/assets/security_update.exe | title: "
+        }
+      ]
+    },
+    {
+      "indicator": "c2-exfil.darkproxy.net",
+      "sources": [
+        "dns_logs",
+        "network_logs",
+        "system_logs"
+      ],
+      "span_secs": 4.0,
+      "confidence": "HIGH (100%)",
+      "confidence_score": 1.0,
+      "events": [
+        {
+          "id": "sys_008",
+          "timestamp": "2024-03-15 09:19:04 UTC",
+          "source": "system_logs",
+          "domain": "c2-exfil.darkproxy.net",
+          "ip": "91.108.4.201",
+          "url": null,
+          "description": "[SYS ] NETWORK_CONNECT      | powershell.exe            pid=9408   | PowerShell initiated connection to C2 host"
+        },
+        {
+          "id": "dns_007",
+          "timestamp": "2024-03-15 09:19:05 UTC",
+          "source": "dns_logs",
+          "domain": "c2-exfil.darkproxy.net",
+          "ip": "91.108.4.201",
+          "url": null,
+          "description": "[DNS ] Query A    c2-exfil.darkproxy.net                        \u2192 91.108.4.201  (TTL=10s)"
+        },
+        {
+          "id": "net_008",
+          "timestamp": "2024-03-15 09:19:06 UTC",
+          "source": "network_logs",
+          "domain": "c2-exfil.darkproxy.net",
+          "ip": "91.108.4.201",
+          "url": null,
+          "description": "[NET ] HTTPS 192.168.1.105:49318 \u2192 c2-exfil.darkproxy.net (91.108.4.201) \u2191 184,320B \u2193    1,024B  \u26a0 Anomalous outbound transfer \u2014 possible credential/data exfiltration"
+        },
+        {
+          "id": "dns_008",
+          "timestamp": "2024-03-15 09:19:08 UTC",
+          "source": "dns_logs",
+          "domain": "c2-exfil.darkproxy.net",
+          "ip": "91.108.4.201",
+          "url": null,
+          "description": "[DNS ] Query A    c2-exfil.darkproxy.net                        \u2192 91.108.4.201  (TTL=10s)"
+        }
+      ]
+    },
+    {
+      "indicator": "secure-bankofamerica-verify.com",
+      "sources": [
+        "browser_history",
+        "dns_logs",
+        "network_logs"
+      ],
+      "span_secs": 2.0,
+      "confidence": "HIGH (100%)",
+      "confidence_score": 1.0,
+      "events": [
+        {
+          "id": "dns_002",
+          "timestamp": "2024-03-15 09:15:20 UTC",
+          "source": "dns_logs",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": "185.220.101.47",
+          "url": null,
+          "description": "[DNS ] Query A    secure-bankofamerica-verify.com               \u2192 185.220.101.47  (TTL=60s)"
+        },
+        {
+          "id": "dns_003",
+          "timestamp": "2024-03-15 09:15:21 UTC",
+          "source": "dns_logs",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": null,
+          "url": null,
+          "description": "[DNS ] Query MX   secure-bankofamerica-verify.com               \u2192 NXDOMAIN  (TTL=0s)"
+        },
+        {
+          "id": "net_002",
+          "timestamp": "2024-03-15 09:15:21 UTC",
+          "source": "network_logs",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": "185.220.101.47",
+          "url": null,
+          "description": "[NET ] HTTP  192.168.1.105:49287 \u2192 secure-bankofamerica-verify.com (185.220.101.47) \u2191     512B \u2193    1,024B"
+        },
+        {
+          "id": "bh_003",
+          "timestamp": "2024-03-15 09:15:22 UTC",
+          "source": "browser_history",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": null,
+          "url": "http://secure-bankofamerica-verify.com/click?id=TXNnMzk4NzIx&usr=jdoe@company.com",
+          "description": "[Browser] Visited http://secure-bankofamerica-verify.com/click?id=TXNnMzk4NzIx&usr=jdoe@company.co | title: Redirecting..."
+        }
+      ]
+    },
+    {
+      "indicator": "185.220.101.47",
+      "sources": [
+        "dns_logs",
+        "network_logs"
+      ],
+      "span_secs": 3.0,
+      "confidence": "HIGH (85%)",
+      "confidence_score": 0.849,
+      "events": [
+        {
+          "id": "dns_002",
+          "timestamp": "2024-03-15 09:15:20 UTC",
+          "source": "dns_logs",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": "185.220.101.47",
+          "url": null,
+          "description": "[DNS ] Query A    secure-bankofamerica-verify.com               \u2192 185.220.101.47  (TTL=60s)"
+        },
+        {
+          "id": "net_002",
+          "timestamp": "2024-03-15 09:15:21 UTC",
+          "source": "network_logs",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": "185.220.101.47",
+          "url": null,
+          "description": "[NET ] HTTP  192.168.1.105:49287 \u2192 secure-bankofamerica-verify.com (185.220.101.47) \u2191     512B \u2193    1,024B"
+        },
+        {
+          "id": "net_003",
+          "timestamp": "2024-03-15 09:15:23 UTC",
+          "source": "network_logs",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": "185.220.101.47",
+          "url": null,
+          "description": "[NET ] HTTP  192.168.1.105:49288 \u2192 secure-bankofamerica-verify.com (185.220.101.47) \u2191     634B \u2193      890B"
+        }
+      ]
+    },
+    {
+      "indicator": "91.108.4.200",
+      "sources": [
+        "dns_logs",
+        "network_logs"
+      ],
+      "span_secs": 34.0,
+      "confidence": "MEDIUM (67%)",
+      "confidence_score": 0.668,
+      "events": [
+        {
+          "id": "net_005",
+          "timestamp": "2024-03-15 09:17:12 UTC",
+          "source": "network_logs",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "91.108.4.200",
+          "url": null,
+          "description": "[NET ] HTTPS 192.168.1.105:49291 \u2192 b0famerica-secure-login.ru (91.108.4.200) \u2191   4,890B \u2193    3,210B  \u26a0 POST /en/signin \u2014 credential submission detected"
+        },
+        {
+          "id": "dns_005",
+          "timestamp": "2024-03-15 09:17:43 UTC",
+          "source": "dns_logs",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "91.108.4.200",
+          "url": null,
+          "description": "[DNS ] Query A    b0famerica-secure-login.ru                    \u2192 91.108.4.200  (TTL=30s)"
+        },
+        {
+          "id": "net_006",
+          "timestamp": "2024-03-15 09:17:46 UTC",
+          "source": "network_logs",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "91.108.4.200",
+          "url": null,
+          "description": "[NET ] HTTPS 192.168.1.105:49295 \u2192 b0famerica-secure-login.ru (91.108.4.200) \u2191     890B \u21932,456,780B  \u26a0 Large binary download \u2014 security_update.exe"
+        }
+      ]
+    },
+    {
+      "indicator": "b0famerica-secure-login.ru",
+      "sources": [
+        "browser_history",
+        "dns_logs",
+        "network_logs"
+      ],
+      "span_secs": 2.0,
+      "confidence": "HIGH (100%)",
+      "confidence_score": 1.0,
+      "events": [
+        {
+          "id": "dns_004",
+          "timestamp": "2024-03-15 09:15:25 UTC",
+          "source": "dns_logs",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "91.108.4.200",
+          "url": null,
+          "description": "[DNS ] Query A    b0famerica-secure-login.ru                    \u2192 91.108.4.200  (TTL=30s)"
+        },
+        {
+          "id": "net_004",
+          "timestamp": "2024-03-15 09:15:26 UTC",
+          "source": "network_logs",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "91.108.4.200",
+          "url": null,
+          "description": "[NET ] HTTPS 192.168.1.105:49290 \u2192 b0famerica-secure-login.ru (91.108.4.200) \u2191   2,100B \u2193   89,320B"
+        },
+        {
+          "id": "bh_005",
+          "timestamp": "2024-03-15 09:15:27 UTC",
+          "source": "browser_history",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": null,
+          "url": "https://b0famerica-secure-login.ru/en/signin",
+          "description": "[Browser] Visited https://b0famerica-secure-login.ru/en/signin | title: Bank of America | Online Banking | Sign In"
+        }
+      ]
+    },
+    {
+      "indicator": "b0famerica-secure-login.ru",
+      "sources": [
+        "browser_history",
+        "dns_logs",
+        "network_logs"
+      ],
+      "span_secs": 32.0,
+      "confidence": "HIGH (96%)",
+      "confidence_score": 0.963,
+      "events": [
+        {
+          "id": "bh_006",
+          "timestamp": "2024-03-15 09:17:11 UTC",
+          "source": "browser_history",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": null,
+          "url": "https://b0famerica-secure-login.ru/en/signin/challenge",
+          "description": "[Browser] Visited https://b0famerica-secure-login.ru/en/signin/challenge | title: Bank of America | Online Banking | Security Check"
+        },
+        {
+          "id": "net_005",
+          "timestamp": "2024-03-15 09:17:12 UTC",
+          "source": "network_logs",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "91.108.4.200",
+          "url": null,
+          "description": "[NET ] HTTPS 192.168.1.105:49291 \u2192 b0famerica-secure-login.ru (91.108.4.200) \u2191   4,890B \u2193    3,210B  \u26a0 POST /en/signin \u2014 credential submission detected"
+        },
+        {
+          "id": "dns_005",
+          "timestamp": "2024-03-15 09:17:43 UTC",
+          "source": "dns_logs",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "91.108.4.200",
+          "url": null,
+          "description": "[DNS ] Query A    b0famerica-secure-login.ru                    \u2192 91.108.4.200  (TTL=30s)"
+        }
+      ]
+    },
+    {
+      "indicator": "c2-exfil.darkproxy.net",
+      "sources": [
+        "dns_logs",
+        "network_logs",
+        "system_logs"
+      ],
+      "span_secs": 2.0,
+      "confidence": "HIGH (100%)",
+      "confidence_score": 1.0,
+      "events": [
+        {
+          "id": "sys_008",
+          "timestamp": "2024-03-15 09:19:04 UTC",
+          "source": "system_logs",
+          "domain": "c2-exfil.darkproxy.net",
+          "ip": "91.108.4.201",
+          "url": null,
+          "description": "[SYS ] NETWORK_CONNECT      | powershell.exe            pid=9408   | PowerShell initiated connection to C2 host"
+        },
+        {
+          "id": "dns_007",
+          "timestamp": "2024-03-15 09:19:05 UTC",
+          "source": "dns_logs",
+          "domain": "c2-exfil.darkproxy.net",
+          "ip": "91.108.4.201",
+          "url": null,
+          "description": "[DNS ] Query A    c2-exfil.darkproxy.net                        \u2192 91.108.4.201  (TTL=10s)"
+        },
+        {
+          "id": "net_008",
+          "timestamp": "2024-03-15 09:19:06 UTC",
+          "source": "network_logs",
+          "domain": "c2-exfil.darkproxy.net",
+          "ip": "91.108.4.201",
+          "url": null,
+          "description": "[NET ] HTTPS 192.168.1.105:49318 \u2192 c2-exfil.darkproxy.net (91.108.4.201) \u2191 184,320B \u2193    1,024B  \u26a0 Anomalous outbound transfer \u2014 possible credential/data exfiltration"
+        }
+      ]
+    },
+    {
+      "indicator": "mail.company.com",
+      "sources": [
+        "browser_history",
+        "dns_logs",
+        "network_logs"
+      ],
+      "span_secs": 2.0,
+      "confidence": "HIGH (99%)",
+      "confidence_score": 0.988,
+      "events": [
+        {
+          "id": "dns_001",
+          "timestamp": "2024-03-15 09:12:01 UTC",
+          "source": "dns_logs",
+          "domain": "mail.company.com",
+          "ip": "203.0.113.50",
+          "url": null,
+          "description": "[DNS ] Query A    mail.company.com                              \u2192 203.0.113.50  (TTL=300s)"
+        },
+        {
+          "id": "net_001",
+          "timestamp": "2024-03-15 09:12:02 UTC",
+          "source": "network_logs",
+          "domain": "mail.company.com",
+          "ip": "203.0.113.50",
+          "url": null,
+          "description": "[NET ] HTTPS 192.168.1.105:49201 \u2192 mail.company.com (203.0.113.50) \u2191   1,842B \u2193   28,450B"
+        },
+        {
+          "id": "bh_001",
+          "timestamp": "2024-03-15 09:12:03 UTC",
+          "source": "browser_history",
+          "domain": "mail.company.com",
+          "ip": null,
+          "url": "https://mail.company.com/inbox",
+          "description": "[Browser] Visited https://mail.company.com/inbox | title: Company Webmail - Inbox"
+        }
+      ]
+    },
+    {
+      "indicator": "secure-bankofamerica-verify.com",
+      "sources": [
+        "dns_logs",
+        "network_logs"
+      ],
+      "span_secs": 1.0,
+      "confidence": "HIGH (100%)",
+      "confidence_score": 1.0,
+      "events": [
+        {
+          "id": "dns_002",
+          "timestamp": "2024-03-15 09:15:20 UTC",
+          "source": "dns_logs",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": "185.220.101.47",
+          "url": null,
+          "description": "[DNS ] Query A    secure-bankofamerica-verify.com               \u2192 185.220.101.47  (TTL=60s)"
+        },
+        {
+          "id": "dns_003",
+          "timestamp": "2024-03-15 09:15:21 UTC",
+          "source": "dns_logs",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": null,
+          "url": null,
+          "description": "[DNS ] Query MX   secure-bankofamerica-verify.com               \u2192 NXDOMAIN  (TTL=0s)"
+        },
+        {
+          "id": "net_002",
+          "timestamp": "2024-03-15 09:15:21 UTC",
+          "source": "network_logs",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": "185.220.101.47",
+          "url": null,
+          "description": "[NET ] HTTP  192.168.1.105:49287 \u2192 secure-bankofamerica-verify.com (185.220.101.47) \u2191     512B \u2193    1,024B"
+        }
+      ]
+    },
+    {
+      "indicator": "www.bankofamerica.com",
+      "sources": [
+        "browser_history",
+        "dns_logs",
+        "network_logs"
+      ],
+      "span_secs": 3.0,
+      "confidence": "HIGH (98%)",
+      "confidence_score": 0.982,
+      "events": [
+        {
+          "id": "dns_006",
+          "timestamp": "2024-03-15 09:18:01 UTC",
+          "source": "dns_logs",
+          "domain": "www.bankofamerica.com",
+          "ip": "171.161.248.100",
+          "url": null,
+          "description": "[DNS ] Query A    www.bankofamerica.com                         \u2192 171.161.248.100  (TTL=600s)"
+        },
+        {
+          "id": "bh_008",
+          "timestamp": "2024-03-15 09:18:03 UTC",
+          "source": "browser_history",
+          "domain": "www.bankofamerica.com",
+          "ip": null,
+          "url": "https://www.bankofamerica.com/online-banking/sign-in/",
+          "description": "[Browser] Visited https://www.bankofamerica.com/online-banking/sign-in/ | title: Bank of America - Online Banking Sign In"
+        },
+        {
+          "id": "net_007",
+          "timestamp": "2024-03-15 09:18:04 UTC",
+          "source": "network_logs",
+          "domain": "www.bankofamerica.com",
+          "ip": "171.161.248.100",
+          "url": null,
+          "description": "[NET ] HTTPS 192.168.1.105:49300 \u2192 www.bankofamerica.com (171.161.248.100) \u2191   1,100B \u2193   41,200B"
+        }
+      ]
+    },
+    {
+      "indicator": "171.161.248.100",
+      "sources": [
+        "dns_logs",
+        "network_logs"
+      ],
+      "span_secs": 3.0,
+      "confidence": "HIGH (85%)",
+      "confidence_score": 0.849,
+      "events": [
+        {
+          "id": "dns_006",
+          "timestamp": "2024-03-15 09:18:01 UTC",
+          "source": "dns_logs",
+          "domain": "www.bankofamerica.com",
+          "ip": "171.161.248.100",
+          "url": null,
+          "description": "[DNS ] Query A    www.bankofamerica.com                         \u2192 171.161.248.100  (TTL=600s)"
+        },
+        {
+          "id": "net_007",
+          "timestamp": "2024-03-15 09:18:04 UTC",
+          "source": "network_logs",
+          "domain": "www.bankofamerica.com",
+          "ip": "171.161.248.100",
+          "url": null,
+          "description": "[NET ] HTTPS 192.168.1.105:49300 \u2192 www.bankofamerica.com (171.161.248.100) \u2191   1,100B \u2193   41,200B"
+        }
+      ]
+    },
+    {
+      "indicator": "185.220.101.47",
+      "sources": [
+        "dns_logs",
+        "network_logs"
+      ],
+      "span_secs": 1.0,
+      "confidence": "HIGH (86%)",
+      "confidence_score": 0.861,
+      "events": [
+        {
+          "id": "dns_002",
+          "timestamp": "2024-03-15 09:15:20 UTC",
+          "source": "dns_logs",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": "185.220.101.47",
+          "url": null,
+          "description": "[DNS ] Query A    secure-bankofamerica-verify.com               \u2192 185.220.101.47  (TTL=60s)"
+        },
+        {
+          "id": "net_002",
+          "timestamp": "2024-03-15 09:15:21 UTC",
+          "source": "network_logs",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": "185.220.101.47",
+          "url": null,
+          "description": "[NET ] HTTP  192.168.1.105:49287 \u2192 secure-bankofamerica-verify.com (185.220.101.47) \u2191     512B \u2193    1,024B"
+        }
+      ]
+    },
+    {
+      "indicator": "91.108.4.200",
+      "sources": [
+        "dns_logs",
+        "network_logs"
+      ],
+      "span_secs": 31.0,
+      "confidence": "MEDIUM (69%)",
+      "confidence_score": 0.686,
+      "events": [
+        {
+          "id": "net_005",
+          "timestamp": "2024-03-15 09:17:12 UTC",
+          "source": "network_logs",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "91.108.4.200",
+          "url": null,
+          "description": "[NET ] HTTPS 192.168.1.105:49291 \u2192 b0famerica-secure-login.ru (91.108.4.200) \u2191   4,890B \u2193    3,210B  \u26a0 POST /en/signin \u2014 credential submission detected"
+        },
+        {
+          "id": "dns_005",
+          "timestamp": "2024-03-15 09:17:43 UTC",
+          "source": "dns_logs",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "91.108.4.200",
+          "url": null,
+          "description": "[DNS ] Query A    b0famerica-secure-login.ru                    \u2192 91.108.4.200  (TTL=30s)"
+        }
+      ]
+    },
+    {
+      "indicator": "b0famerica-secure-login.ru",
+      "sources": [
+        "dns_logs",
+        "network_logs"
+      ],
+      "span_secs": 1.0,
+      "confidence": "HIGH (100%)",
+      "confidence_score": 1.0,
+      "events": [
+        {
+          "id": "dns_004",
+          "timestamp": "2024-03-15 09:15:25 UTC",
+          "source": "dns_logs",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "91.108.4.200",
+          "url": null,
+          "description": "[DNS ] Query A    b0famerica-secure-login.ru                    \u2192 91.108.4.200  (TTL=30s)"
+        },
+        {
+          "id": "net_004",
+          "timestamp": "2024-03-15 09:15:26 UTC",
+          "source": "network_logs",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "91.108.4.200",
+          "url": null,
+          "description": "[NET ] HTTPS 192.168.1.105:49290 \u2192 b0famerica-secure-login.ru (91.108.4.200) \u2191   2,100B \u2193   89,320B"
+        }
+      ]
+    },
+    {
+      "indicator": "b0famerica-secure-login.ru",
+      "sources": [
+        "browser_history",
+        "network_logs"
+      ],
+      "span_secs": 1.0,
+      "confidence": "HIGH (100%)",
+      "confidence_score": 1.0,
+      "events": [
+        {
+          "id": "bh_006",
+          "timestamp": "2024-03-15 09:17:11 UTC",
+          "source": "browser_history",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": null,
+          "url": "https://b0famerica-secure-login.ru/en/signin/challenge",
+          "description": "[Browser] Visited https://b0famerica-secure-login.ru/en/signin/challenge | title: Bank of America | Online Banking | Security Check"
+        },
+        {
+          "id": "net_005",
+          "timestamp": "2024-03-15 09:17:12 UTC",
+          "source": "network_logs",
+          "domain": "b0famerica-secure-login.ru",
+          "ip": "91.108.4.200",
+          "url": null,
+          "description": "[NET ] HTTPS 192.168.1.105:49291 \u2192 b0famerica-secure-login.ru (91.108.4.200) \u2191   4,890B \u2193    3,210B  \u26a0 POST /en/signin \u2014 credential submission detected"
+        }
+      ]
+    },
+    {
+      "indicator": "c2-exfil.darkproxy.net",
+      "sources": [
+        "dns_logs",
+        "system_logs"
+      ],
+      "span_secs": 1.0,
+      "confidence": "HIGH (100%)",
+      "confidence_score": 1.0,
+      "events": [
+        {
+          "id": "sys_008",
+          "timestamp": "2024-03-15 09:19:04 UTC",
+          "source": "system_logs",
+          "domain": "c2-exfil.darkproxy.net",
+          "ip": "91.108.4.201",
+          "url": null,
+          "description": "[SYS ] NETWORK_CONNECT      | powershell.exe            pid=9408   | PowerShell initiated connection to C2 host"
+        },
+        {
+          "id": "dns_007",
+          "timestamp": "2024-03-15 09:19:05 UTC",
+          "source": "dns_logs",
+          "domain": "c2-exfil.darkproxy.net",
+          "ip": "91.108.4.201",
+          "url": null,
+          "description": "[DNS ] Query A    c2-exfil.darkproxy.net                        \u2192 91.108.4.201  (TTL=10s)"
+        }
+      ]
+    },
+    {
+      "indicator": "mail.company.com",
+      "sources": [
+        "dns_logs",
+        "network_logs"
+      ],
+      "span_secs": 1.0,
+      "confidence": "HIGH (86%)",
+      "confidence_score": 0.861,
+      "events": [
+        {
+          "id": "dns_001",
+          "timestamp": "2024-03-15 09:12:01 UTC",
+          "source": "dns_logs",
+          "domain": "mail.company.com",
+          "ip": "203.0.113.50",
+          "url": null,
+          "description": "[DNS ] Query A    mail.company.com                              \u2192 203.0.113.50  (TTL=300s)"
+        },
+        {
+          "id": "net_001",
+          "timestamp": "2024-03-15 09:12:02 UTC",
+          "source": "network_logs",
+          "domain": "mail.company.com",
+          "ip": "203.0.113.50",
+          "url": null,
+          "description": "[NET ] HTTPS 192.168.1.105:49201 \u2192 mail.company.com (203.0.113.50) \u2191   1,842B \u2193   28,450B"
+        }
+      ]
+    },
+    {
+      "indicator": "secure-bankofamerica-verify.com",
+      "sources": [
+        "dns_logs"
+      ],
+      "span_secs": 1.0,
+      "confidence": "HIGH (88%)",
+      "confidence_score": 0.877,
+      "events": [
+        {
+          "id": "dns_002",
+          "timestamp": "2024-03-15 09:15:20 UTC",
+          "source": "dns_logs",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": "185.220.101.47",
+          "url": null,
+          "description": "[DNS ] Query A    secure-bankofamerica-verify.com               \u2192 185.220.101.47  (TTL=60s)"
+        },
+        {
+          "id": "dns_003",
+          "timestamp": "2024-03-15 09:15:21 UTC",
+          "source": "dns_logs",
+          "domain": "secure-bankofamerica-verify.com",
+          "ip": null,
+          "url": null,
+          "description": "[DNS ] Query MX   secure-bankofamerica-verify.com               \u2192 NXDOMAIN  (TTL=0s)"
+        }
+      ]
+    },
+    {
+      "indicator": "www.bankofamerica.com",
+      "sources": [
+        "browser_history",
+        "dns_logs"
+      ],
+      "span_secs": 2.0,
+      "confidence": "HIGH (86%)",
+      "confidence_score": 0.855,
+      "events": [
+        {
+          "id": "dns_006",
+          "timestamp": "2024-03-15 09:18:01 UTC",
+          "source": "dns_logs",
+          "domain": "www.bankofamerica.com",
+          "ip": "171.161.248.100",
+          "url": null,
+          "description": "[DNS ] Query A    www.bankofamerica.com                         \u2192 171.161.248.100  (TTL=600s)"
+        },
+        {
+          "id": "bh_008",
+          "timestamp": "2024-03-15 09:18:03 UTC",
+          "source": "browser_history",
+          "domain": "www.bankofamerica.com",
+          "ip": null,
+          "url": "https://www.bankofamerica.com/online-banking/sign-in/",
+          "description": "[Browser] Visited https://www.bankofamerica.com/online-banking/sign-in/ | title: Bank of America - Online Banking Sign In"
+        }
+      ]
+    }
+  ],
+  "gaps_and_flags": [
+    {
+      "flag_id": "GAP-1:dns_007",
+      "severity": "MEDIUM",
+      "check": "DNS_NO_BROWSER_VISIT",
+      "description": "DNS query for 'c2-exfil.darkproxy.net' at 2024-03-15 09:19:05 UTC has no matching browser visit \u2014 possible background request, malware C2, or automated redirect.",
+      "artifact_id": "dns_007"
+    },
+    {
+      "flag_id": "GAP-1:dns_008",
+      "severity": "MEDIUM",
+      "check": "DNS_NO_BROWSER_VISIT",
+      "description": "DNS query for 'c2-exfil.darkproxy.net' at 2024-03-15 09:19:08 UTC has no matching browser visit \u2014 possible background request, malware C2, or automated redirect.",
+      "artifact_id": "dns_008"
+    },
+    {
+      "flag_id": "GAP-3:sys_010",
+      "severity": "MEDIUM",
+      "check": "EXE_DOWNLOAD_NO_EXEC",
+      "description": "Executable 'svchost32.exe' was written at 2024-03-15 09:19:20 UTC but no matching PROCESS_START event was found \u2014 may indicate missing log coverage, alternative execution path, or staged payload.",
+      "artifact_id": "sys_010"
+    },
+    {
+      "flag_id": "GAP-4:sys_006",
+      "severity": "HIGH",
+      "check": "SUSPICIOUS_PROCESS_CHAIN",
+      "description": "'cmd.exe' (pid 9401) spawned by suspicious parent 'security_update.exe' (pid 9342) at 2024-03-15 09:18:52 UTC \u2014 classic malware execution chain.",
+      "artifact_id": "sys_006"
+    },
+    {
+      "flag_id": "GAP-5:net_008",
+      "severity": "CRITICAL",
+      "check": "LARGE_OUTBOUND_TRANSFER",
+      "description": "Connection to c2-exfil.darkproxy.net (91.108.4.201) at 2024-03-15 09:19:06 UTC sent 184,320 bytes outbound \u2014 likely data exfiltration.",
+      "artifact_id": "net_008"
+    }
+  ]
+}

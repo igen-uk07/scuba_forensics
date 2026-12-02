@@ -1,0 +1,49 @@
+{
+  "scenario": "benign_day",
+  "entries": [
+    {
+      "id": "bd_d0",
+      "timestamp": "2025-09-13T09:00:00Z",
+      "query": "archlinux.org",
+      "type": "A",
+      "response": [
+        "95.217.163.246"
+      ],
+      "ttl": 3600,
+      "status": "NOERROR"
+    },
+    {
+      "id": "bd_d1",
+      "timestamp": "2025-09-13T09:00:45Z",
+      "query": "docs.python.org",
+      "type": "A",
+      "response": [
+        "151.101.1.223"
+      ],
+      "ttl": 3600,
+      "status": "NOERROR"
+    },
+    {
+      "id": "bd_d2",
+      "timestamp": "2025-09-13T09:01:30Z",
+      "query": "github.com",
+      "type": "A",
+      "response": [
+        "140.82.113.4"
+      ],
+      "ttl": 3600,
+      "status": "NOERROR"
+    },
+    {
+      "id": "bd_d3",
+      "timestamp": "2025-09-13T09:02:15Z",
+      "query": "wikipedia.org",
+      "type": "A",
+      "response": [
+        "198.35.26.96"
+      ],
+      "ttl": 3600,
+      "status": "NOERROR"
+    }
+  ]
+}
